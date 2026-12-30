@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { breadcrumbSchema } from '../../data/schema';
+import { breadcrumbSchema, itemListSchema } from '../../data/schema';
 
 const principles = (await getCollection('code')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -9,11 +9,21 @@ const principles = (await getCollection('code')).sort((a, b) => a.data.order - b
 <Base
   title="The Code"
   description="The seven principles of Sith Gym — a progression from resistance to autonomy, with full explanations and video breakdowns."
+  pageType="CollectionPage"
   jsonLd={[
     breadcrumbSchema([
       { name: 'Home', url: '/' },
       { name: 'The Code', url: '/code/' },
     ]),
+    itemListSchema({
+      name: 'The Sith Gym Code — Seven Principles',
+      description: 'A progression from resistance to autonomy.',
+      items: principles.map((p) => ({
+        name: `0${p.data.order} ${p.data.title}: ${p.data.codeLine}`,
+        url: `/code/${p.id}/`,
+        description: p.data.summary,
+      })),
+    }),
   ]}
 >
   <section class="sg-page-hero">

@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
-import { breadcrumbSchema, videoSchema } from '../../data/schema';
+import { articleSchema, breadcrumbSchema, videoSchema } from '../../data/schema';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('code')).sort((a, b) => a.data.order - b.data.order);
@@ -29,6 +29,13 @@ const schemas: Record<string, unknown>[] = [
     { name: 'The Code', url: '/code/' },
     { name: `0${entry.data.order} ${entry.data.title}`, url: `/code/${entry.id}/` },
   ]),
+  articleSchema({
+    title: `Principle 0${entry.data.order}: ${entry.data.codeLine}`,
+    description: entry.data.summary,
+    url: `/code/${entry.id}/`,
+    section: 'The Code',
+    keywords: ['Sith Gym', 'The Code', entry.data.title, 'Self-Mastery', 'Discipline'],
+  }),
 ];
 
 if (entry.data.video?.url) {

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { breadcrumbSchema } from '../../data/schema';
+import { breadcrumbSchema, itemListSchema } from '../../data/schema';
 
 const entries = (await getCollection('apocryphon'))
   .filter((e) => !e.data.draft)
@@ -14,11 +14,21 @@ const formatDate = (date: Date) =>
 <Base
   title="The Apocryphon — Editorial & Video Library"
   description="Searchable library of Sith Gym essays, short films, and reflections on physical discipline, focus, and self-mastery."
+  pageType="CollectionPage"
   jsonLd={[
     breadcrumbSchema([
       { name: 'Home', url: '/' },
       { name: 'The Apocryphon', url: '/apocryphon/' },
     ]),
+    itemListSchema({
+      name: 'The Apocryphon — Editorial & Video Library',
+      description: 'Essays, short films, and reflections from Sith Gym.',
+      items: entries.map((e) => ({
+        name: e.data.title,
+        url: `/apocryphon/${e.id}/`,
+        description: e.data.summary,
+      })),
+    }),
   ]}
 >
   <section class="sg-page-hero">

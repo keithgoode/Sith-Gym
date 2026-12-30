@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ArcanaCard from '../components/ArcanaCard.astro';
+import { itemListSchema } from '../data/schema';
 import homeData from '../../content/pages/home.json';
 import dailyFrictionData from '../../content/daily-friction.json';
 
@@ -28,7 +29,21 @@ const formatDate = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 
-<Base title={homeData.title} description={homeData.description}>
+<Base
+  title={homeData.title}
+  description={homeData.description}
+  jsonLd={[
+    itemListSchema({
+      name: 'The Sith Gym Code',
+      description: 'Seven principles of physical discipline and self-mastery.',
+      items: codeEntries.map((c) => ({
+        name: `0${c.data.order} ${c.data.title} — ${c.data.codeLine}`,
+        url: `/code/${c.id}/`,
+        description: c.data.summary,
+      })),
+    }),
+  ]}
+>
   <!-- ═══════════════════════════════════════════════════════════════
        01 / DISCIPLINE IS FREEDOM — Cinematic Hero
        ═══════════════════════════════════════════════════════════════ -->

@@ -13,6 +13,8 @@ const { Content } = await render(aboutPage);
 <Base
   title={aboutPage.data.title}
   description={aboutPage.data.description}
+  pageType="AboutPage"
+  mainEntityId="https://sithgym.com/#founder"
   jsonLd={[
     breadcrumbSchema([
       { name: 'Home', url: '/' },

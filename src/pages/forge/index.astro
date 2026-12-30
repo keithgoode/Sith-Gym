@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArcanaCard from '../../components/ArcanaCard.astro';
-import { breadcrumbSchema } from '../../data/schema';
+import { breadcrumbSchema, itemListSchema } from '../../data/schema';
 
 const archetypes = await getCollection('archetypes');
 
@@ -89,11 +89,21 @@ const questions = [
 <Base
   title="The Forge — Archetype Assessment"
   description="Discover how you confront resistance through the Arcana of Mastery. Take The Forge assessment to uncover your primary discipline archetype and daily praxis."
+  pageType="CollectionPage"
   jsonLd={[
     breadcrumbSchema([
       { name: 'Home', url: '/' },
       { name: 'The Forge', url: '/forge/' },
     ]),
+    itemListSchema({
+      name: 'Arcana of Mastery — Sith Gym Archetypes',
+      description: 'Archetypes of the disciplined self explored in The Forge assessment.',
+      items: archetypes.map((a) => ({
+        name: `${a.data.numeral} / ${a.data.name}`,
+        url: `/forge/#${a.id}`,
+        description: a.data.motto,
+      })),
+    }),
   ]}
 >
   <section class="sg-page-hero">

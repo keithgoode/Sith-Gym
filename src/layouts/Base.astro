@@ -8,7 +8,16 @@ import '../styles/global.css';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_NAME, SITE_URL, organizationSchema, websiteSchema } from '../data/schema';
+import {
+  DEFAULT_IMAGE_ALT,
+  FOUNDER_NAME,
+  SITE_NAME,
+  SITE_URL,
+  organizationSchema,
+  personSchema,
+  webpageSchema,
+  websiteSchema,
+} from '../data/schema';
 
 interface Props {
   title: string;
@@ -16,7 +25,11 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   ogType?: 'website' | 'article';
+  publishedTime?: Date;
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage';
+  mainEntityId?: string;
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -26,7 +39,11 @@ const {
   ogTitle,
   ogDescription,
   ogImage = '/images/keith-hero-portrait.jpg',
+  ogImageAlt = DEFAULT_IMAGE_ALT,
   ogType = 'website',
+  publishedTime,
+  pageType = 'WebPage',
+  mainEntityId,
   jsonLd = [],
 } = Astro.props;
 
@@ -34,8 +51,22 @@ const fullTitle = title === SITE_NAME ? `${SITE_NAME} — Discipline Is Freedom`
 const isStaging = import.meta.env.PUBLIC_STAGING === 'true';
 const canonicalUrl = new URL(Astro.url.pathname, SITE_URL).toString();
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE_URL).toString();
+const isDefaultPortrait = ogImage === '/images/keith-hero-portrait.jpg';
 
-const graph = [organizationSchema(), websiteSchema(), ...jsonLd];
+const graph = [
+  organizationSchema(),
+  personSchema(),
+  websiteSchema(),
+  webpageSchema({
+    type: pageType,
+    url: canonicalUrl,
+    name: fullTitle,
+    description,
+    image: ogImageUrl,
+    mainEntityId,
+  }),
+  ...jsonLd,
+];
 ---
 
 <!doctype html>
@@ -45,6 +76,7 @@ const graph = [organizationSchema(), websiteSchema(), ...jsonLd];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={FOUNDER_NAME} />
     <meta name="google-site-verification" content="IGgmLhbuHcU969uFq0Vx982YzqwSRIpAu24biQadgWQ" />
     {isStaging && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
@@ -54,17 +86,26 @@ const graph = [organizationSchema(), websiteSchema(), ...jsonLd];
 
     <!-- Open Graph -->
     <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={ogTitle || fullTitle} />
     <meta property="og:description" content={ogDescription || description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {isDefaultPortrait && <meta property="og:image:width" content="1672" />}
+    {isDefaultPortrait && <meta property="og:image:height" content="941" />}
+    {ogType === 'article' && <meta property="article:author" content="https://keithgoode.com" />}
+    {ogType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime.toISOString()} />
+    )}
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle || fullTitle} />
     <meta name="twitter:description" content={ogDescription || description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Structured Data -->
     <script

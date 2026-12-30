@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { breadcrumbSchema } from '../../data/schema';
+import { breadcrumbSchema, itemListSchema } from '../../data/schema';
 
 const rawTrials = (await getCollection('trials')).sort((a, b) =>
   a.data.code.localeCompare(b.data.code)
@@ -18,11 +18,21 @@ const trials = await Promise.all(
 <Base
   title="The Trials — Self-Discipline Challenges"
   description="Time-bound, non-negotiable self-discipline challenges designed to turn philosophical understanding into deliberate action."
+  pageType="CollectionPage"
   jsonLd={[
     breadcrumbSchema([
       { name: 'Home', url: '/' },
       { name: 'The Trials', url: '/trials/' },
     ]),
+    itemListSchema({
+      name: 'The Trials — Sith Gym Self-Discipline Protocols',
+      description: 'Time-bound self-discipline challenges across physical, mental, behavioral, and integrated domains.',
+      items: rawTrials.map((t) => ({
+        name: `${t.data.code}: ${t.data.title} (${t.data.duration})`,
+        url: `/trials/#${t.id}`,
+        description: t.data.summary,
+      })),
+    }),
   ]}
 >
   <section class="sg-page-hero">
