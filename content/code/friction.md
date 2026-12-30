@@ -1,15 +1,15 @@
 ---
 order: 1
-title: "Friction"
-codeLine: "Peace is a lie. There is only friction."
-summary: "Comfort does not produce strength. Resistance is not an interruption to the path — it is the material the path is built from."
-practicePrompt: "Stop waiting for a calm week to begin. Name the single point of resistance you are avoiding today and step into it for fifteen deliberate minutes."
+title: Friction
+codeLine: Peace is a lie. There is only friction.
+summary: Comfort does not produce strength. Resistance is not an interruption to the path — it is the material the path is built from.
+practicePrompt: Stop waiting for a calm week to begin. Name the single point of resistance you are avoiding today and step into it for fifteen deliberate minutes.
 video:
-  url: ""
-  title: "Principle 01: Peace Is a Lie. There Is Only Friction."
-  description: "Why waiting for comfort guarantees stagnation, and how to use friction as raw material for self-command."
-  duration: "04:15"
-  caption: "Principle 01 film breakdown — add your YouTube URL in TinaCMS."
+  url: 'https://www.youtube.com/watch?v=G0Oo8APqEn8'
+  title: 'Principle 01: Peace Is a Lie. There Is Only Friction.'
+  description: 'Why waiting for comfort guarantees stagnation, and how to use friction as raw material for self-command.'
+  duration: '01:00'
+  caption: The Sith Gym Code - Discipline is Freedom
 ---
 
 ## The Illusion of Waiting for Peace
