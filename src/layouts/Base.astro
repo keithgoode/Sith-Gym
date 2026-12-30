@@ -3,6 +3,8 @@ import '@fontsource/bebas-neue/400.css';
 import '@fontsource-variable/source-sans-3';
 import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/700.css';
+import bebasWoff2 from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
+import sourceSansWoff2 from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -82,6 +84,8 @@ const graph = [
     <link rel="canonical" href={canonicalUrl} />
     {!isStaging && <link rel="sitemap" href="/sitemap-index.xml" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={bebasWoff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={sourceSansWoff2} crossorigin />
     <meta name="theme-color" content="#0A0A0A" />
 
     <!-- Open Graph -->

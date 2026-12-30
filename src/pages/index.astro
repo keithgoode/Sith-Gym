@@ -1,8 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ArcanaCard from '../components/ArcanaCard.astro';
 import { itemListSchema } from '../data/schema';
+import heroPortrait from '../assets/keith-hero-portrait.jpg';
+import founderPhoto from '../assets/training-focus.jpg';
 import homeData from '../../content/pages/home.json';
 import dailyFrictionData from '../../content/daily-friction.json';
 
@@ -49,12 +52,17 @@ const formatDate = (date: Date) =>
        ═══════════════════════════════════════════════════════════════ -->
   <section class="sg-hero" aria-label="Discipline Is Freedom">
     <div class="sg-hero__backdrop">
-      <img
-        src={homeData.hero.portrait}
+      <Picture
+        src={heroPortrait}
+        formats={['avif', 'webp']}
+        widths={[640, 1024, 1440]}
+        sizes="100vw"
+        quality={78}
         alt="Keith Goode seated on a bench inside a dark training room"
         class="sg-hero__img"
         loading="eager"
         fetchpriority="high"
+        decoding="sync"
       />
       <div class="sg-hero__scrim" aria-hidden="true"></div>
     </div>
@@ -246,7 +254,11 @@ const formatDate = (date: Date) =>
             <p class="sg-apoc-card__summary">{entry.data.summary}</p>
             <div class="sg-apoc-card__footer">
               <span>{entry.data.readingTime || 'Field Note'}</span>
-              <a href={`/apocryphon/${entry.id}/`} class="sg-apoc-card__read">
+              <a
+                href={`/apocryphon/${entry.id}/`}
+                class="sg-apoc-card__read"
+                aria-label={`${entry.data.format === 'Video' ? 'Watch and read' : 'Read'} ${entry.data.title}`}
+              >
                 {entry.data.format === 'Video' ? 'Watch & Read →' : 'Read →'}
               </a>
             </div>
@@ -299,8 +311,12 @@ const formatDate = (date: Date) =>
     <div class="sg-container">
       <div class="sg-founder__grid">
         <div class="sg-founder__media">
-          <img
-            src="/images/training-focus.jpg"
+          <Picture
+            src={founderPhoto}
+            formats={['avif', 'webp']}
+            widths={[480, 800]}
+            sizes="(max-width: 980px) 100vw, 45vw"
+            quality={78}
             alt="Keith Goode in dark minimalist training light"
             loading="lazy"
           />
@@ -386,9 +402,11 @@ const formatDate = (date: Date) =>
     z-index: 0;
   }
 
+  .sg-hero__backdrop :global(picture),
   .sg-hero__img {
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
     object-position: 74% 28%;
   }
@@ -553,9 +571,9 @@ const formatDate = (date: Date) =>
 
   .sg-code-list__line {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
     letter-spacing: 0.04em;
-    color: var(--sg-crimson-bright);
+    color: var(--sg-crimson-display);
     line-height: 1.15;
     transition: color var(--duration-fast) ease, text-shadow var(--duration-fast) ease;
   }
@@ -864,9 +882,11 @@ const formatDate = (date: Date) =>
     overflow: hidden;
   }
 
-  .sg-founder__media img {
+  .sg-founder__media :global(picture),
+  .sg-founder__media :global(img) {
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
     filter: contrast(1.08) saturate(0.75) brightness(0.86);
   }
