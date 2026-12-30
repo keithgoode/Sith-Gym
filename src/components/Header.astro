@@ -1,0 +1,211 @@
+---
+import SithEmblem from './SithEmblem.astro';
+
+const navItems = [
+  { label: 'The Code', href: '/code/' },
+  { label: 'The Forge', href: '/forge/' },
+  { label: 'The Trials', href: '/trials/' },
+  { label: 'The Apocryphon', href: '/apocryphon/' },
+  { label: 'About', href: '/about/' },
+];
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header class="sg-header">
+  <div class="sg-container sg-header__inner">
+    <a href="/" class="sg-brand" aria-label="Sith Gym — Home">
+      <SithEmblem size={34} variant="primary" />
+      <span class="sg-brand__name">SITH GYM</span>
+    </a>
+
+    <nav class="sg-nav" aria-label="Primary navigation">
+      <ul class="sg-nav__list">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['sg-nav__link', { 'sg-nav__link--active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      class="sg-menu-toggle"
+      aria-expanded="false"
+      aria-controls="sg-mobile-nav"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="sg-menu-toggle__bar"></span>
+      <span class="sg-menu-toggle__bar"></span>
+    </button>
+  </div>
+
+  <div id="sg-mobile-nav" class="sg-mobile-nav" hidden>
+    <nav aria-label="Mobile navigation">
+      <ul class="sg-mobile-nav__list">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['sg-mobile-nav__link', { 'sg-mobile-nav__link--active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.sg-menu-toggle');
+  const mobileNav = document.getElementById('sg-mobile-nav');
+  if (toggle && mobileNav) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      mobileNav.hidden = expanded;
+    });
+  }
+</script>
+
+<style>
+  .sg-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(10, 10, 10, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--sg-border);
+  }
+
+  .sg-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+    gap: var(--space-3);
+  }
+
+  .sg-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--sg-off-white);
+  }
+
+  .sg-brand__name {
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    color: var(--sg-off-white);
+  }
+
+  .sg-nav__list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+
+  .sg-nav__link {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sg-silver-dim);
+    padding-block: 0.35rem;
+  }
+
+  .sg-nav__link:hover,
+  .sg-nav__link--active {
+    color: var(--sg-off-white);
+  }
+
+  .sg-nav__link--active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background-color: var(--sg-deep-red);
+  }
+
+  .sg-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid var(--sg-border-strong);
+    cursor: pointer;
+  }
+
+  .sg-menu-toggle__bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--sg-off-white);
+  }
+
+  .sg-mobile-nav {
+    border-top: 1px solid var(--sg-border);
+    background-color: var(--sg-obsidian);
+    padding: var(--space-3) clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .sg-mobile-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .sg-mobile-nav__link {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sg-silver-dim);
+    padding-left: 0.75rem;
+    border-left: 2px solid transparent;
+  }
+
+  .sg-mobile-nav__link--active,
+  .sg-mobile-nav__link:hover {
+    color: var(--sg-off-white);
+    border-left-color: var(--sg-deep-red);
+  }
+
+  @media (max-width: 820px) {
+    .sg-nav {
+      display: none;
+    }
+
+    .sg-menu-toggle {
+      display: inline-flex;
+    }
+  }
+</style>

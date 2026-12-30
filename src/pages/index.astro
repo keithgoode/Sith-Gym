@@ -1,0 +1,925 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ArcanaCard from '../components/ArcanaCard.astro';
+import homeData from '../../content/pages/home.json';
+import dailyFrictionData from '../../content/daily-friction.json';
+
+const codeEntries = (await getCollection('code')).sort((a, b) => a.data.order - b.data.order);
+const archetypes = await getCollection('archetypes');
+const featuredArchetypeSlugs = ['the-philosopher', 'the-alchemist', 'the-phoenix'];
+const featuredArchetypes = featuredArchetypeSlugs
+  .map((slug) => archetypes.find((a) => a.id === slug))
+  .filter((a): a is NonNullable<typeof a> => Boolean(a));
+
+const apocryphonEntries = (await getCollection('apocryphon'))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime())
+  .slice(0, 3);
+
+const trials = (await getCollection('trials')).sort((a, b) =>
+  a.data.code.localeCompare(b.data.code)
+);
+
+const frictionItems = dailyFrictionData.items;
+const initialFriction = frictionItems[0];
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<Base title={homeData.title} description={homeData.description}>
+  <!-- ═══════════════════════════════════════════════════════════════
+       01 / DISCIPLINE IS FREEDOM — Cinematic Hero
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="sg-hero" aria-label="Discipline Is Freedom">
+    <div class="sg-hero__backdrop">
+      <img
+        src={homeData.hero.portrait}
+        alt="Keith Goode seated on a bench inside a dark training room"
+        class="sg-hero__img"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="sg-hero__scrim" aria-hidden="true"></div>
+    </div>
+
+    <div class="sg-container sg-hero__content">
+      <div class="sg-hero__copy">
+        <p class="sg-eyebrow">{homeData.hero.eyebrow}</p>
+        <h1 class="sg-hero__title">{homeData.hero.headline}</h1>
+        <p class="sg-hero__subtitle">{homeData.hero.subtitle}</p>
+        <div class="sg-hero__actions">
+          <a href={homeData.hero.secondaryCtaUrl} class="sg-btn sg-btn--primary">
+            DISCOVER YOUR ARCHETYPE
+          </a>
+          <a href={homeData.hero.primaryCtaUrl} class="sg-btn sg-btn--secondary">
+            {homeData.hero.primaryCtaLabel}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       02 / THE PHILOSOPHY
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="sg-section sg-section--iron" aria-labelledby="philosophy-heading">
+    <div class="sg-container">
+      <div class="sg-philosophy__grid">
+        <div class="sg-philosophy__main">
+          <p class="sg-eyebrow">{homeData.philosophy.eyebrow}</p>
+          <h2 id="philosophy-heading" class="sg-heading-section">
+            {homeData.philosophy.heading}
+          </h2>
+          <p class="sg-philosophy__lead">{homeData.philosophy.lead}</p>
+          {homeData.philosophy.body.map((para) => (
+            <p class="sg-philosophy__para">{para}</p>
+          ))}
+        </div>
+
+        <aside class="sg-philosophy__serve">
+          <h3 class="sg-philosophy__serve-heading">{homeData.philosophy.forWhomHeading}</h3>
+          <ul class="sg-philosophy__list">
+            {homeData.philosophy.forWhom.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <a href="/about/" class="sg-link-arrow">Origins of the Philosophy &rarr;</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       03 / THE CODE — Seven Principles
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="sg-section sg-section--obsidian" aria-labelledby="code-heading">
+    <div class="sg-container sg-container--narrow">
+      <header class="sg-code-home__header">
+        <p class="sg-eyebrow">{homeData.codeSection.eyebrow}</p>
+        <h2 id="code-heading" class="sg-heading-section">{homeData.codeSection.heading}</h2>
+        <p class="sg-lead">{homeData.codeSection.intro}</p>
+      </header>
+
+      <ol class="sg-code-list">
+        {codeEntries.map((entry, idx) => {
+          const isFinal = idx === codeEntries.length - 1;
+          return (
+            <li class:list={['sg-code-list__item', { 'sg-code-list__item--final': isFinal }]}>
+              <a href={`/code/${entry.id}/`} class="sg-code-list__link">
+                <span class="sg-code-list__bar" aria-hidden="true"></span>
+                <span class="sg-code-list__num">0{entry.data.order}</span>
+                <span class="sg-code-list__line">{entry.data.codeLine}</span>
+                <span class="sg-code-list__cta">Study &rarr;</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div class="sg-code-home__footer">
+        <p class="sg-code-home__closing">{homeData.codeSection.closingStatement}</p>
+        <a href="/code/" class="sg-btn sg-btn--secondary">READ ALL SEVEN PRINCIPLES</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       04 / THE FORGE — Arcana of Mastery Assessment
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="sg-section sg-section--iron" aria-labelledby="forge-heading">
+    <div class="sg-container">
+      <div class="sg-forge-home__grid">
+        <div class="sg-forge-home__copy">
+          <p class="sg-eyebrow sg-eyebrow--gold">{homeData.forgeSection.eyebrow}</p>
+          <h2 id="forge-heading" class="sg-heading-section">{homeData.forgeSection.heading}</h2>
+          <p class="sg-forge-home__body">{homeData.forgeSection.body}</p>
+          <div class="sg-forge-home__actions">
+            <a href="/forge/" class="sg-btn sg-btn--primary">{homeData.forgeSection.ctaLabel}</a>
+            <a href="/forge/#archetypes" class="sg-btn sg-btn--gold">VIEW THE ARCANA</a>
+          </div>
+        </div>
+
+        <div class="sg-forge-home__cards" aria-label="Sample Arcana of Mastery Archetypes">
+          {featuredArchetypes.map((arch) => (
+            <ArcanaCard
+              numeral={arch.data.numeral}
+              name={arch.data.name}
+              motto={arch.data.motto}
+              jewelTone={arch.data.jewelTone}
+              href={`/forge/#${arch.id}`}
+              compact={true}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       05 / THE DAILY FRICTION
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="sg-section sg-section--obsidian" aria-labelledby="friction-heading">
+    <div class="sg-container">
+      <div class="sg-friction-box" data-friction-items={JSON.stringify(frictionItems)}>
+        <div class="sg-friction-box__top">
+          <div>
+            <p class="sg-eyebrow">{homeData.dailyFrictionSection.eyebrow}</p>
+            <h2 id="friction-heading" class="sg-heading-section">
+              {homeData.dailyFrictionSection.heading}
+            </h2>
+          </div>
+          <p class="sg-friction-box__meta" id="sg-friction-date">TODAY'S FRICTION</p>
+        </div>
+
+        <div class="sg-friction-box__card">
+          <p class="sg-friction-box__prompt" id="sg-friction-prompt">{initialFriction.prompt}</p>
+          <p class="sg-friction-box__reflection" id="sg-friction-reflection">
+            {initialFriction.reflection}
+          </p>
+          <div class="sg-friction-box__action">
+            <span class="sg-friction-box__action-label">DELIBERATE ACTION</span>
+            <p id="sg-friction-action">{initialFriction.action}</p>
+          </div>
+        </div>
+
+        <div class="sg-friction-box__controls">
+          <a
+            id="sg-friction-link"
+            href={`/code/${initialFriction.principle}/`}
+            class="sg-link-arrow"
+          >
+            Study Linked Principle &rarr;
+          </a>
+          <button type="button" id="sg-friction-next" class="sg-btn sg-btn--secondary">
+            DRAW ANOTHER FRICTION
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       06 / FROM THE APOCRYPHON — Latest Videos, Essays & Reflections
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="sg-section sg-section--iron" aria-labelledby="apocryphon-heading">
+    <div class="sg-container">
+      <div class="sg-section-head">
+        <div>
+          <p class="sg-eyebrow">{homeData.apocryphonSection.eyebrow}</p>
+          <h2 id="apocryphon-heading" class="sg-heading-section">
+            {homeData.apocryphonSection.heading}
+          </h2>
+          <p class="sg-lead">{homeData.apocryphonSection.intro}</p>
+        </div>
+        <a href="/apocryphon/" class="sg-link-arrow">Explore Full Library &rarr;</a>
+      </div>
+
+      <div class="sg-apoc-grid">
+        {apocryphonEntries.map((entry) => (
+          <article class="sg-apoc-card">
+            <div class="sg-apoc-card__meta">
+              <span class="sg-badge">{entry.data.format}</span>
+              <time datetime={entry.data.publishedDate.toISOString()}>
+                {formatDate(entry.data.publishedDate)}
+              </time>
+            </div>
+            <h3 class="sg-apoc-card__title">
+              <a href={`/apocryphon/${entry.id}/`}>{entry.data.title}</a>
+            </h3>
+            <p class="sg-apoc-card__summary">{entry.data.summary}</p>
+            <div class="sg-apoc-card__footer">
+              <span>{entry.data.readingTime || 'Field Note'}</span>
+              <a href={`/apocryphon/${entry.id}/`} class="sg-apoc-card__read">
+                {entry.data.format === 'Video' ? 'Watch & Read →' : 'Read →'}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       07 / THE TRIALS — Deliberate Action
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="sg-section sg-section--obsidian" aria-labelledby="trials-heading">
+    <div class="sg-container">
+      <div class="sg-section-head">
+        <div>
+          <p class="sg-eyebrow">{homeData.trialsSection.eyebrow}</p>
+          <h2 id="trials-heading" class="sg-heading-section">{homeData.trialsSection.heading}</h2>
+          <p class="sg-lead">{homeData.trialsSection.intro}</p>
+        </div>
+        <a href="/trials/" class="sg-link-arrow">All Trials &rarr;</a>
+      </div>
+
+      <div class="sg-trials-grid">
+        {trials.map((trial) => (
+          <article class="sg-trial-card">
+            <div class="sg-trial-card__top">
+              <span class="sg-trial-card__code">{trial.data.code}</span>
+              <span class="sg-trial-card__specs">
+                {trial.data.duration} &middot; {trial.data.difficulty}
+              </span>
+            </div>
+            <h3 class="sg-trial-card__title">
+              <a href={`/trials/#${trial.id}`}>{trial.data.title}</a>
+            </h3>
+            <p class="sg-trial-card__summary">{trial.data.summary}</p>
+            <a href={`/trials/#${trial.id}`} class="sg-trial-card__link">
+              View Protocol &rarr;
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       08 / THE FOUNDER
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="sg-section sg-section--iron" aria-labelledby="founder-heading">
+    <div class="sg-container">
+      <div class="sg-founder__grid">
+        <div class="sg-founder__media">
+          <img
+            src="/images/training-focus.jpg"
+            alt="Keith Goode in dark minimalist training light"
+            loading="lazy"
+          />
+        </div>
+        <div class="sg-founder__copy">
+          <p class="sg-eyebrow">{homeData.founderSection.eyebrow}</p>
+          <h2 id="founder-heading" class="sg-heading-section">{homeData.founderSection.heading}</h2>
+          {homeData.founderSection.body.map((para) => (
+            <p class="sg-founder__para">{para}</p>
+          ))}
+          <a href="/about/" class="sg-btn sg-btn--primary">{homeData.founderSection.ctaLabel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.sg-friction-box');
+  if (box) {
+    const raw = box.getAttribute('data-friction-items');
+    if (raw) {
+      const items = JSON.parse(raw) as Array<{
+        id: string;
+        prompt: string;
+        reflection: string;
+        action: string;
+        principle: string;
+      }>;
+      const now = new Date();
+      const dayOfYear = Math.floor(
+        (now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000
+      );
+      let index = dayOfYear % items.length;
+
+      const promptEl = document.getElementById('sg-friction-prompt');
+      const reflectionEl = document.getElementById('sg-friction-reflection');
+      const actionEl = document.getElementById('sg-friction-action');
+      const linkEl = document.getElementById('sg-friction-link') as HTMLAnchorElement | null;
+      const dateEl = document.getElementById('sg-friction-date');
+      const nextBtn = document.getElementById('sg-friction-next');
+
+      const render = (i: number) => {
+        const item = items[i];
+        if (!item) return;
+        if (promptEl) promptEl.textContent = item.prompt;
+        if (reflectionEl) reflectionEl.textContent = item.reflection;
+        if (actionEl) actionEl.textContent = item.action;
+        if (linkEl) linkEl.href = `/code/${item.principle}/`;
+      };
+
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'short',
+          day: 'numeric',
+        }).toUpperCase();
+      }
+      render(index);
+
+      nextBtn?.addEventListener('click', () => {
+        index = (index + 1) % items.length;
+        render(index);
+      });
+    }
+  }
+</script>
+
+<style>
+  /* 01 / HERO */
+  .sg-hero {
+    position: relative;
+    min-height: min(88vh, 820px);
+    display: flex;
+    align-items: center;
+    background-color: var(--sg-obsidian);
+    overflow: hidden;
+  }
+
+  .sg-hero__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .sg-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 74% 28%;
+  }
+
+  .sg-hero__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(10, 10, 10, 0.94) 0%,
+        rgba(10, 10, 10, 0.78) 42%,
+        rgba(10, 10, 10, 0.25) 72%,
+        rgba(10, 10, 10, 0.4) 100%
+      ),
+      linear-gradient(to top, #0A0A0A 0%, transparent 24%);
+  }
+
+  .sg-hero__content {
+    position: relative;
+    z-index: 2;
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+
+  .sg-hero__copy {
+    max-width: 33rem;
+  }
+
+  .sg-hero__title {
+    font-size: clamp(3.5rem, 8vw, 6.25rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: var(--space-3);
+    color: var(--sg-pure-white);
+  }
+
+  .sg-hero__subtitle {
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    line-height: 1.6;
+    color: #D4D4D4;
+    margin: 0 0 var(--space-4);
+    max-width: 44ch;
+  }
+
+  .sg-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* 02 / PHILOSOPHY */
+  .sg-philosophy__grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .sg-philosophy__lead {
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    line-height: 1.5;
+    color: var(--sg-off-white);
+    margin: 0 0 var(--space-3);
+    border-left: 2px solid var(--sg-deep-red);
+    padding-left: var(--space-3);
+  }
+
+  .sg-philosophy__para {
+    color: var(--sg-silver-dim);
+    margin: 0 0 var(--space-2);
+    font-size: 1.03rem;
+    line-height: 1.75;
+  }
+
+  .sg-philosophy__serve {
+    background-color: var(--sg-obsidian);
+    border: 1px solid var(--sg-border);
+    padding: var(--space-4);
+  }
+
+  .sg-philosophy__serve-heading {
+    font-size: 1.35rem;
+    letter-spacing: 0.12em;
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--sg-border);
+  }
+
+  .sg-philosophy__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .sg-philosophy__list li {
+    position: relative;
+    padding-left: 1.25rem;
+    color: #D4D4D4;
+    line-height: 1.6;
+  }
+
+  .sg-philosophy__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    background-color: var(--sg-deep-red);
+  }
+
+  /* 03 / THE CODE */
+  .sg-code-home__header {
+    margin-bottom: var(--space-6);
+  }
+
+  .sg-code-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--sg-border);
+  }
+
+  .sg-code-list__item {
+    border-bottom: 1px solid var(--sg-border);
+  }
+
+  .sg-code-list__link {
+    display: grid;
+    grid-template-columns: 3px 2.5rem 1fr auto;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: 1.35rem;
+    transition: background-color var(--duration-fast) ease, padding-left var(--duration-fast) ease;
+  }
+
+  .sg-code-list__link:hover {
+    background-color: var(--sg-iron);
+    padding-left: 0.5rem;
+  }
+
+  .sg-code-list__bar {
+    display: block;
+    width: 3px;
+    height: 1.6rem;
+    background-color: var(--sg-deep-red);
+  }
+
+  .sg-code-list__item--final .sg-code-list__bar {
+    background-color: var(--sg-off-white);
+  }
+
+  .sg-code-list__num {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.14em;
+    color: var(--sg-muted-gray);
+  }
+
+  .sg-code-list__line {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    letter-spacing: 0.04em;
+    color: var(--sg-crimson-bright);
+    line-height: 1.15;
+    transition: color var(--duration-fast) ease, text-shadow var(--duration-fast) ease;
+  }
+
+  .sg-code-list__link:hover .sg-code-list__line {
+    color: var(--sg-off-white);
+  }
+
+  .sg-code-list__item--final .sg-code-list__line {
+    color: var(--sg-off-white);
+    text-decoration: underline;
+    text-decoration-color: var(--sg-deep-red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .sg-code-list__cta {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+    color: var(--sg-muted-gray);
+    padding-right: 0.5rem;
+  }
+
+  .sg-code-list__link:hover .sg-code-list__cta {
+    color: var(--sg-off-white);
+  }
+
+  .sg-code-home__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .sg-code-home__closing {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.12em;
+    color: var(--sg-off-white);
+    margin: 0;
+  }
+
+  /* 04 / THE FORGE */
+  .sg-forge-home__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .sg-forge-home__body {
+    color: var(--sg-silver-dim);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin: 0 0 var(--space-4);
+  }
+
+  .sg-forge-home__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .sg-forge-home__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+  }
+
+  /* 05 / THE DAILY FRICTION */
+  .sg-friction-box {
+    background-color: var(--sg-iron);
+    border: 1px solid var(--sg-border);
+    padding: clamp(2rem, 5vw, 4rem);
+  }
+
+  .sg-friction-box__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .sg-friction-box__meta {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    color: var(--sg-muted-gray);
+    border: 1px solid var(--sg-border-strong);
+    padding: 0.4rem 0.9rem;
+    margin: 0;
+  }
+
+  .sg-friction-box__card {
+    border-top: 1px solid var(--sg-border);
+    border-bottom: 1px solid var(--sg-border);
+    padding-block: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .sg-friction-box__prompt {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1;
+    color: var(--sg-pure-white);
+    margin: 0 0 var(--space-2);
+  }
+
+  .sg-friction-box__reflection {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: #D4D4D4;
+    max-width: 64ch;
+    margin: 0 0 var(--space-3);
+  }
+
+  .sg-friction-box__action {
+    border-left: 3px solid var(--sg-deep-red);
+    background-color: var(--sg-obsidian);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .sg-friction-box__action-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+    color: var(--sg-silver-dim);
+    margin-bottom: 0.25rem;
+  }
+
+  .sg-friction-box__action p {
+    margin: 0;
+    color: var(--sg-off-white);
+  }
+
+  .sg-friction-box__controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  /* SHARED SECTION HEADER */
+  .sg-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  /* 06 / APOCRYPHON */
+  .sg-apoc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .sg-apoc-card {
+    background-color: var(--sg-obsidian);
+    border: 1px solid var(--sg-border);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color var(--duration-fast) ease;
+  }
+
+  .sg-apoc-card:hover {
+    border-color: var(--sg-deep-red);
+  }
+
+  .sg-apoc-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    font-size: 0.8125rem;
+    color: var(--sg-muted-gray);
+  }
+
+  .sg-badge {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+    color: var(--sg-off-white);
+    border: 1px solid var(--sg-deep-red);
+    padding: 0.15rem 0.6rem;
+  }
+
+  .sg-apoc-card__title {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .sg-apoc-card__title a:hover {
+    color: var(--sg-pure-white);
+  }
+
+  .sg-apoc-card__summary {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--sg-silver-dim);
+    margin: 0 0 var(--space-4);
+    flex: 1;
+  }
+
+  .sg-apoc-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--sg-border);
+    font-size: 0.85rem;
+    color: var(--sg-muted-gray);
+  }
+
+  .sg-apoc-card__read {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--sg-off-white);
+  }
+
+  /* 07 / TRIALS */
+  .sg-trials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .sg-trial-card {
+    background-color: var(--sg-iron);
+    border: 1px solid var(--sg-border);
+    border-left: 3px solid var(--sg-deep-red);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .sg-trial-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .sg-trial-card__code {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    color: var(--sg-crimson-bright);
+  }
+
+  .sg-trial-card__specs {
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sg-muted-gray);
+  }
+
+  .sg-trial-card__title {
+    font-size: 1.85rem;
+    margin: 0;
+  }
+
+  .sg-trial-card__summary {
+    color: var(--sg-silver-dim);
+    margin: 0;
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .sg-trial-card__link {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--sg-off-white);
+    margin-top: 0.5rem;
+  }
+
+  /* 08 / FOUNDER */
+  .sg-founder__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .sg-founder__media {
+    position: relative;
+    border: 1px solid var(--sg-border);
+    background-color: var(--sg-obsidian);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .sg-founder__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.08) saturate(0.75) brightness(0.86);
+  }
+
+  .sg-founder__para {
+    color: var(--sg-silver-dim);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin: 0 0 var(--space-3);
+  }
+
+  @media (max-width: 980px) {
+    .sg-hero__img {
+      object-position: 84% 24%;
+    }
+
+    .sg-hero__scrim {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(10, 10, 10, 0.96) 0%,
+          rgba(10, 10, 10, 0.85) 50%,
+          rgba(10, 10, 10, 0.35) 78%,
+          rgba(10, 10, 10, 0.45) 100%
+        ),
+        linear-gradient(to top, #0A0A0A 0%, transparent 24%);
+    }
+
+    .sg-philosophy__grid,
+    .sg-forge-home__grid,
+    .sg-founder__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sg-apoc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .sg-hero__img {
+      object-position: 68% 20%;
+    }
+
+    .sg-hero__scrim {
+      background:
+        linear-gradient(
+          to top,
+          rgba(10, 10, 10, 0.96) 0%,
+          rgba(10, 10, 10, 0.72) 55%,
+          rgba(10, 10, 10, 0.45) 100%
+        );
+    }
+
+    .sg-forge-home__cards {
+      grid-template-columns: 1fr;
+    }
+
+    .sg-trials-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sg-code-list__link {
+      grid-template-columns: 3px 2rem 1fr;
+    }
+
+    .sg-code-list__cta {
+      display: none;
+    }
+  }
+</style>

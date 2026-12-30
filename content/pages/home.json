@@ -1,0 +1,66 @@
+{
+  "title": "Sith Gym",
+  "description": "Physical discipline and self-mastery. Strength is built through focus, repetition, and resistance. Its purpose is control over oneself.",
+  "hero": {
+    "eyebrow": "PHYSICAL DISCIPLINE / SELF-MASTERY",
+    "headline": "DISCIPLINE IS FREEDOM.",
+    "subtitle": "Strength is built through focus, repetition and resistance. Its purpose is control over oneself.",
+    "primaryCtaLabel": "EXPLORE THE CODE",
+    "primaryCtaUrl": "/code/",
+    "secondaryCtaLabel": "ENTER THE FORGE",
+    "secondaryCtaUrl": "/forge/",
+    "portrait": "/images/keith-hero-portrait.jpg"
+  },
+  "philosophy": {
+    "eyebrow": "02 / THE PHILOSOPHY",
+    "heading": "THIS IS NOT MOTIVATION. THIS IS CONTROL.",
+    "lead": "Self-mastery is not about imposing control on the world. It is about choosing how you respond to it.",
+    "body": [
+      "Most people wait to feel ready. They wait for motivation, for a quieter week, for a better mood, for a version of themselves that has not yet been earned.",
+      "Sith Gym is built on a different premise: strength is forged through action, not emotion. Transformation begins the moment excuses lose their authority. The body can be trained, the mind can be sharpened, and a deliberate life can be constructed through honest effort repeated over time.",
+      "This is not about performance or spectacle. It is about command — over habit, over drift, over the quiet negotiations that keep you smaller than your potential."
+    ],
+    "forWhomHeading": "WHO THIS SERVES",
+    "forWhom": [
+      "People tired of hype, shortcuts, and borrowed motivation that evaporates by Thursday.",
+      "Builders, thinkers, and lifters who treat physical training as a laboratory for mental command.",
+      "Anyone ready to replace comfort-seeking with deliberate friction and measurable follow-through."
+    ]
+  },
+  "codeSection": {
+    "eyebrow": "03 / THE CODE",
+    "heading": "SEVEN PRINCIPLES OF SELF-MASTERY",
+    "intro": "A progression from resistance to autonomy. Each line is a step in the craft — click any principle to study the full breakdown and accompanying video.",
+    "closingStatement": "THIS IS NOT MOTIVATION. THIS IS CONTROL."
+  },
+  "forgeSection": {
+    "eyebrow": "04 / THE FORGE",
+    "heading": "DISCOVER YOUR ARCHETYPE",
+    "body": "Drawn from the Arcana of Mastery, The Forge is a short, honest diagnostic that reveals how you meet resistance, where your discipline breaks down, and which daily praxis will sharpen you next. Every card reveals a process, not merely a personality.",
+    "ctaLabel": "BEGIN THE ASSESSMENT"
+  },
+  "dailyFrictionSection": {
+    "eyebrow": "05 / THE DAILY FRICTION",
+    "heading": "SOMETHING TO CARRY INTO TODAY",
+    "intro": "Discipline is not decided in a single dramatic moment. It is practiced in the small, unglamorous points of resistance that arrive every morning."
+  },
+  "apocryphonSection": {
+    "eyebrow": "06 / FROM THE APOCRYPHON",
+    "heading": "VIDEOS, ESSAYS & REFLECTIONS",
+    "intro": "Field notes from the iron and the page — searchable essays, short films, and reflections on building an unshakeable internal standard."
+  },
+  "trialsSection": {
+    "eyebrow": "07 / THE TRIALS",
+    "heading": "TURN UNDERSTANDING INTO ACTION",
+    "intro": "Philosophy without execution is entertainment. The Trials are time-bound, non-negotiable self-discipline protocols designed to test your standard under real conditions."
+  },
+  "founderSection": {
+    "eyebrow": "08 / THE FOUNDER",
+    "heading": "BUILT IN THE WORK, NOT IN THEORY",
+    "body": [
+      "Sith Gym began as a personal reckoning. Not a brand exercise, not a fitness trend — a decision to stop negotiating with inertia and start treating physical training as a daily practice in self-command.",
+      "Every principle in The Code and every challenge in The Trials comes from lived repetition: showing up when the week is heavy, choosing focus when distraction is easier, and learning that freedom is never given — it is built."
+    ],
+    "ctaLabel": "READ THE FULL STORY"
+  }
+}

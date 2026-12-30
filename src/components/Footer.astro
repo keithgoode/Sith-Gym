@@ -1,0 +1,158 @@
+---
+import SithEmblem from './SithEmblem.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="sg-footer">
+  <div class="sg-container">
+    <div class="sg-footer__grid">
+      <div class="sg-footer__brand">
+        <a href="/" class="sg-footer__lockup" aria-label="Sith Gym — Home">
+          <SithEmblem size={44} variant="primary" />
+          <div>
+            <span class="sg-footer__wordmark">SITH GYM</span>
+            <span class="sg-footer__tagline">PHYSICAL DISCIPLINE / SELF-MASTERY</span>
+          </div>
+        </a>
+        <p class="sg-footer__manifesto">
+          This is not motivation. This is control. Strength is built through focus, repetition, and resistance — its purpose is command over oneself.
+        </p>
+      </div>
+
+      <div class="sg-footer__col">
+        <h2 class="sg-footer__heading">Navigate</h2>
+        <ul class="sg-footer__links">
+          <li><a href="/code/">The Code</a></li>
+          <li><a href="/forge/">The Forge</a></li>
+          <li><a href="/trials/">The Trials</a></li>
+          <li><a href="/apocryphon/">The Apocryphon</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+
+      <div class="sg-footer__col">
+        <h2 class="sg-footer__heading">The Seven Principles</h2>
+        <ul class="sg-footer__links">
+          <li><a href="/code/friction/">01 / Friction</a></li>
+          <li><a href="/code/focus/">02 / Focus</a></li>
+          <li><a href="/code/strength/">03 / Strength</a></li>
+          <li><a href="/code/control/">04 / Control</a></li>
+          <li><a href="/code/change/">05 / Change</a></li>
+          <li><a href="/code/limitations/">06 / Limitations</a></li>
+          <li><a href="/code/freedom/">07 / Freedom</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sg-footer__bottom">
+      <p>&copy; {year} Sith Gym. Founded by Keith Goode.</p>
+      <p class="sg-footer__motto">DIRECT. PHILOSOPHICAL. HUMAN.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .sg-footer {
+    background-color: var(--sg-iron);
+    border-top: 1px solid var(--sg-border);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-4);
+    color: var(--sg-silver-dim);
+  }
+
+  .sg-footer__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--sg-border);
+  }
+
+  .sg-footer__lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .sg-footer__wordmark {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    letter-spacing: 0.12em;
+    color: var(--sg-off-white);
+    line-height: 1;
+  }
+
+  .sg-footer__tagline {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--sg-muted-gray);
+    margin-top: 0.25rem;
+  }
+
+  .sg-footer__manifesto {
+    max-width: 44ch;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .sg-footer__heading {
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    color: var(--sg-off-white);
+    margin-bottom: var(--space-2);
+    padding-left: 0.625rem;
+    border-left: 2px solid var(--sg-deep-red);
+  }
+
+  .sg-footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .sg-footer__links a {
+    font-size: 0.9375rem;
+    color: var(--sg-silver-dim);
+  }
+
+  .sg-footer__links a:hover {
+    color: var(--sg-off-white);
+  }
+
+  .sg-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+    font-size: 0.85rem;
+    color: var(--sg-muted-gray);
+  }
+
+  .sg-footer__bottom p {
+    margin: 0;
+  }
+
+  .sg-footer__motto {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    color: var(--sg-silver-dim);
+  }
+
+  @media (max-width: 820px) {
+    .sg-footer__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+</style>

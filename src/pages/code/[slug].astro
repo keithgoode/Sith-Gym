@@ -1,0 +1,204 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import { breadcrumbSchema, videoSchema } from '../../data/schema';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('code')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, idx) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      prev: idx > 0 ? entries[idx - 1] : null,
+      next: idx < entries.length - 1 ? entries[idx + 1] : null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+
+const relatedTrials = (await getCollection('trials')).filter(
+  (t) => t.data.principle === entry.id
+);
+
+const schemas: Record<string, unknown>[] = [
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'The Code', url: '/code/' },
+    { name: `0${entry.data.order} ${entry.data.title}`, url: `/code/${entry.id}/` },
+  ]),
+];
+
+if (entry.data.video?.url) {
+  schemas.push(
+    videoSchema({
+      title: entry.data.video.title || entry.data.codeLine,
+      description: entry.data.video.description || entry.data.summary,
+      url: entry.data.video.url,
+      uploadDate: entry.data.video.uploadDate || new Date().toISOString(),
+      duration: entry.data.video.duration,
+    })
+  );
+}
+---
+
+<Base
+  title={`0${entry.data.order} ${entry.data.title} — The Code`}
+  description={entry.data.summary}
+  ogType="article"
+  jsonLd={schemas}
+>
+  <section class="sg-page-hero">
+    <div class="sg-container sg-container--narrow">
+      <p class="sg-eyebrow">
+        <a href="/code/">THE CODE</a> &nbsp;/&nbsp; PRINCIPLE 0{entry.data.order}
+      </p>
+      <h1 class="sg-page-hero__title">{entry.data.codeLine}</h1>
+      <p class="sg-lead">{entry.data.summary}</p>
+    </div>
+  </section>
+
+  <section class="sg-section sg-section--obsidian">
+    <div class="sg-container sg-container--narrow">
+      {entry.data.video && (
+        <YouTubeEmbed
+          url={entry.data.video.url}
+          title={entry.data.video.title || entry.data.codeLine}
+          caption={entry.data.video.caption}
+          duration={entry.data.video.duration}
+        />
+      )}
+
+      <div class="sg-prose">
+        <Content />
+      </div>
+
+      {entry.data.practicePrompt && (
+        <aside class="sg-practice-box">
+          <p class="sg-eyebrow">APPLIED PRACTICE</p>
+          <p class="sg-practice-box__text">{entry.data.practicePrompt}</p>
+        </aside>
+      )}
+
+      {relatedTrials.length > 0 && (
+        <div class="sg-related-trials">
+          <p class="sg-eyebrow">PUT THIS PRINCIPLE UNDER LOAD</p>
+          {relatedTrials.map((trial) => (
+            <a href={`/trials/#${trial.id}`} class="sg-related-trial-link">
+              <span>{trial.data.code} — {trial.data.title} ({trial.data.duration})</span>
+              <span>View Protocol &rarr;</span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <nav class="sg-code-pager" aria-label="Principle progression">
+        <div>
+          {prev ? (
+            <a href={`/code/${prev.id}/`} class="sg-pager-link">
+              <span class="sg-pager-link__dir">&larr; PREVIOUS PRINCIPLE</span>
+              <span class="sg-pager-link__title">0{prev.data.order} / {prev.data.title}</span>
+            </a>
+          ) : (
+            <a href="/code/" class="sg-pager-link">
+              <span class="sg-pager-link__dir">&larr; OVERVIEW</span>
+              <span class="sg-pager-link__title">All Seven Principles</span>
+            </a>
+          )}
+        </div>
+        <div class="sg-code-pager__right">
+          {next ? (
+            <a href={`/code/${next.id}/`} class="sg-pager-link">
+              <span class="sg-pager-link__dir">NEXT PRINCIPLE &rarr;</span>
+              <span class="sg-pager-link__title">0{next.data.order} / {next.data.title}</span>
+            </a>
+          ) : (
+            <a href="/forge/" class="sg-pager-link">
+              <span class="sg-pager-link__dir">NEXT STEP &rarr;</span>
+              <span class="sg-pager-link__title">Enter The Forge</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sg-practice-box {
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+    background-color: var(--sg-iron);
+    border: 1px solid var(--sg-border);
+    border-left: 3px solid var(--sg-deep-red);
+  }
+
+  .sg-practice-box__text {
+    font-size: 1.125rem;
+    color: var(--sg-off-white);
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .sg-related-trials {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--sg-border);
+  }
+
+  .sg-related-trial-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--sg-iron);
+    border: 1px solid var(--sg-border);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    color: var(--sg-off-white);
+  }
+
+  .sg-related-trial-link:hover {
+    border-color: var(--sg-deep-red);
+  }
+
+  .sg-code-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--sg-border);
+  }
+
+  .sg-code-pager__right {
+    text-align: right;
+  }
+
+  .sg-pager-link {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .sg-pager-link__dir {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    color: var(--sg-muted-gray);
+  }
+
+  .sg-pager-link__title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    color: var(--sg-off-white);
+  }
+
+  .sg-pager-link:hover .sg-pager-link__title {
+    color: var(--sg-crimson-bright);
+  }
+</style>

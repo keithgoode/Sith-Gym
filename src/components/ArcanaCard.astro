@@ -1,0 +1,150 @@
+---
+/**
+ * Arcana of Mastery Card — Visual Identity Extension (Brand Board 02)
+ * Esoteric Art Deco meets industrial futurism.
+ * Double Aurum gold frame, stepped corner geometry, Cormorant Garamond Bold
+ * Roman numeral and title panel, jewel-toned symbolic core.
+ */
+interface Props {
+  numeral: string;
+  name: string;
+  motto: string;
+  jewelTone?: 'malachite' | 'lapis' | 'amethyst' | 'ember' | 'crimson' | 'aurum';
+  href?: string;
+  compact?: boolean;
+}
+
+const {
+  numeral,
+  name,
+  motto,
+  jewelTone = 'crimson',
+  href,
+  compact = false,
+} = Astro.props;
+
+const jewelMap: Record<string, string> = {
+  malachite: '#075447',
+  lapis: '#193D70',
+  amethyst: '#514064',
+  ember: '#BD482C',
+  crimson: '#7A0000',
+  aurum: '#C4A46C',
+};
+
+const accent = jewelMap[jewelTone] || '#7A0000';
+const Tag = href ? 'a' : 'article';
+---
+
+<Tag
+  href={href}
+  class:list={['sg-arcana-card', { 'sg-arcana-card--compact': compact, 'sg-arcana-card--link': !!href }]}
+  style={`--arcana-jewel: ${accent};`}
+>
+  <div class="sg-arcana-card__inner">
+    <header class="sg-arcana-card__header">
+      <span class="sg-arcana-card__numeral">{numeral}</span>
+    </header>
+
+    <div class="sg-arcana-card__emblem" aria-hidden="true">
+      <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* Sunburst / Art Deco geometry */}
+        <line x1="100" y1="10" x2="100" y2="210" stroke="var(--sg-aurum)" stroke-opacity="0.35" stroke-width="1" />
+        <line x1="20" y1="110" x2="180" y2="110" stroke="var(--sg-aurum)" stroke-opacity="0.35" stroke-width="1" />
+        <polygon points="100,26 164,110 100,194 36,110" stroke="var(--sg-aurum)" stroke-opacity="0.6" stroke-width="1.2" fill="var(--arcana-jewel)" fill-opacity="0.22" />
+        <circle cx="100" cy="110" r="46" stroke="var(--sg-aurum)" stroke-width="1.5" fill="var(--arcana-jewel)" fill-opacity="0.38" />
+        <circle cx="100" cy="110" r="24" stroke="#E5E5E5" stroke-opacity="0.85" stroke-width="1.25" />
+        <circle cx="100" cy="110" r="8" fill="var(--sg-deep-red)" />
+        {/* Cardinal nodes */}
+        <circle cx="100" cy="48" r="3" fill="var(--sg-aurum)" />
+        <circle cx="100" cy="172" r="3" fill="var(--sg-aurum)" />
+        <circle cx="38" cy="110" r="3" fill="var(--sg-aurum)" />
+        <circle cx="162" cy="110" r="3" fill="var(--sg-aurum)" />
+      </svg>
+    </div>
+
+    <div class="sg-arcana-card__footer">
+      <h3 class="sg-arcana-card__title">{name}</h3>
+      <p class="sg-arcana-card__motto">{motto}</p>
+    </div>
+  </div>
+</Tag>
+
+<style>
+  .sg-arcana-card {
+    display: block;
+    background-color: var(--sg-obsidian);
+    border: 1px solid var(--sg-aurum);
+    padding: 6px;
+    position: relative;
+    transition: transform var(--duration-base) var(--ease-out), border-color var(--duration-fast) ease;
+  }
+
+  .sg-arcana-card--link:hover {
+    transform: translateY(-4px);
+    border-color: var(--sg-off-white);
+  }
+
+  .sg-arcana-card__inner {
+    border: 1px solid var(--sg-aurum-dim);
+    background:
+      radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--arcana-jewel) 26%, transparent), transparent 68%),
+      var(--sg-iron);
+    padding: var(--space-3) var(--space-2);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .sg-arcana-card__header {
+    width: 100%;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--sg-aurum-dim);
+  }
+
+  .sg-arcana-card__numeral {
+    font-family: var(--font-arcana);
+    font-weight: 700;
+    font-size: 1.375rem;
+    letter-spacing: 0.2em;
+    color: var(--sg-aurum);
+  }
+
+  .sg-arcana-card__emblem {
+    width: 100%;
+    max-width: 170px;
+    padding-block: 0.25rem;
+  }
+
+  .sg-arcana-card--compact .sg-arcana-card__emblem {
+    max-width: 130px;
+  }
+
+  .sg-arcana-card__footer {
+    width: 100%;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--sg-aurum-dim);
+  }
+
+  .sg-arcana-card__title {
+    font-family: var(--font-arcana);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sg-aurum);
+    margin: 0 0 0.45rem;
+    line-height: 1.15;
+  }
+
+  .sg-arcana-card__motto {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--sg-silver-dim);
+    margin: 0;
+  }
+</style>

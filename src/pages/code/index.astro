@@ -1,0 +1,174 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { breadcrumbSchema } from '../../data/schema';
+
+const principles = (await getCollection('code')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="The Code"
+  description="The seven principles of Sith Gym — a progression from resistance to autonomy, with full explanations and video breakdowns."
+  jsonLd={[
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'The Code', url: '/code/' },
+    ]),
+  ]}
+>
+  <section class="sg-page-hero">
+    <div class="sg-container">
+      <p class="sg-eyebrow">THE CODE / SEVEN PRINCIPLES</p>
+      <h1 class="sg-page-hero__title">A PROGRESSION FROM RESISTANCE TO AUTONOMY.</h1>
+      <p class="sg-lead">
+        Each principle builds directly on the one before it. Select any principle to study the full written breakdown, accompanying video transmission, and applied practice.
+      </p>
+    </div>
+  </section>
+
+  <section class="sg-section sg-section--iron">
+    <div class="sg-container">
+      <ol class="sg-code-grid">
+        {principles.map((entry, idx) => {
+          const isFinal = idx === principles.length - 1;
+          return (
+            <li class:list={['sg-code-card', { 'sg-code-card--final': isFinal }]}>
+              <a href={`/code/${entry.id}/`} class="sg-code-card__link">
+                <div class="sg-code-card__head">
+                  <span class="sg-code-card__num">PRINCIPLE 0{entry.data.order}</span>
+                  <span class="sg-code-card__tag">
+                    {entry.data.video?.url ? 'ESSAY + VIDEO' : 'ESSAY + VIDEO SLOT'}
+                  </span>
+                </div>
+                <h2 class="sg-code-card__line">{entry.data.codeLine}</h2>
+                <p class="sg-code-card__summary">{entry.data.summary}</p>
+                <span class="sg-code-card__cta">Study Principle 0{entry.data.order} &rarr;</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div class="sg-code-outro">
+        <p class="sg-code-outro__statement">THIS IS NOT MOTIVATION. THIS IS CONTROL.</p>
+        <div class="sg-code-outro__actions">
+          <a href="/forge/" class="sg-btn sg-btn--primary">DISCOVER YOUR ARCHETYPE</a>
+          <a href="/trials/" class="sg-btn sg-btn--secondary">ENTER THE TRIALS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sg-code-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .sg-code-card {
+    background-color: var(--sg-obsidian);
+    border: 1px solid var(--sg-border);
+    border-left: 3px solid var(--sg-deep-red);
+    transition: border-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+  }
+
+  .sg-code-card:hover {
+    border-color: var(--sg-deep-red);
+    transform: translateY(-2px);
+  }
+
+  .sg-code-card--final {
+    grid-column: 1 / -1;
+    border-left-color: var(--sg-off-white);
+  }
+
+  .sg-code-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-4);
+  }
+
+  .sg-code-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .sg-code-card__num {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.16em;
+    color: var(--sg-crimson-bright);
+  }
+
+  .sg-code-card--final .sg-code-card__num {
+    color: var(--sg-off-white);
+  }
+
+  .sg-code-card__tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    color: var(--sg-muted-gray);
+    border: 1px solid var(--sg-border);
+    padding: 0.15rem 0.5rem;
+  }
+
+  .sg-code-card__line {
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    margin-bottom: var(--space-2);
+    color: var(--sg-off-white);
+  }
+
+  .sg-code-card__summary {
+    color: var(--sg-silver-dim);
+    margin: 0 0 var(--space-3);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .sg-code-card__cta {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    color: var(--sg-off-white);
+  }
+
+  .sg-code-outro {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--sg-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .sg-code-outro__statement {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    margin: 0;
+    color: var(--sg-off-white);
+  }
+
+  .sg-code-outro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  @media (max-width: 780px) {
+    .sg-code-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

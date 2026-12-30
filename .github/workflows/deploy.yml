@@ -1,0 +1,68 @@
+name: Build and deploy Sith Gym
+
+# Pushes to main deploy to STAGING automatically.
+# Production deploys when you run this workflow manually and select "production".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options: [staging, production]
+        default: staging
+
+concurrency:
+  group: deploy-${{ github.event.inputs.target || 'staging' }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.target || 'staging' }}
+    env:
+      TARGET: ${{ github.event.inputs.target || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Set build target
+        run: |
+          if [ "$TARGET" = "production" ]; then
+            echo "SITE_URL=https://sithgym.com" >> "$GITHUB_ENV"
+          else
+            echo "SITE_URL=https://staging.sithgym.com" >> "$GITHUB_ENV"
+            echo "PUBLIC_STAGING=true" >> "$GITHUB_ENV"
+            echo "STAGING_HTPASSWD=${{ vars.STAGING_HTPASSWD }}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Type and schema check
+        run: npm run check
+
+      - name: Build (Tina admin + Astro site)
+        run: |
+          if [ -n "$TINA_CLIENT_ID" ] && [ -n "$TINA_TOKEN" ]; then
+            npm run build:tina
+          else
+            npm run build
+          fi
+        env:
+          TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID }}
+          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
+
+      - name: Upload to HostGator
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}

@@ -1,38 +1,26 @@
 # Sith Gym
 
-Source repository for the Sith Gym WordPress site.
+Static website for [sithgym.com](https://sithgym.com), built with **Astro** and **TinaCMS**.
 
-This repo contains **only** the custom theme and plugin code for the site.
-It does **not** contain WordPress core, third-party plugins, the database,
-or uploaded media. Those are managed on the WordPress install itself.
+## Structure
 
-## Repository structure
+- `content/` — Markdown and JSON content managed via TinaCMS (`pages/`, `code/`, `archetypes/`, `trials/`, `apocryphon/`, `daily-friction.json`)
+- `src/` — Astro layouts, components, brand tokens, and routes (`/`, `/code/`, `/forge/`, `/trials/`, `/apocryphon/`, `/about/`)
+- `tina/config.ts` — TinaCMS schema configuration
+- `scripts/build-htaccess.mjs` — Generates environment-specific `public/.htaccess` and `public/robots.txt` on build
+- `.github/workflows/deploy.yml` — Automated staging deployment on push to `main` and manual production deployment via `workflow_dispatch`
 
+## Local Development
+
+```bash
+npm install
+npm run dev       # Astro dev server (http://localhost:4321)
+npm run tina      # Astro + local TinaCMS editor (/admin/)
+npm run check     # TypeScript + Astro schema check
+npm run build     # Generate .htaccess/robots.txt + static build to dist/
 ```
-.
-├── theme/    # Custom WordPress theme (presentation: templates, styles)
-├── plugin/   # Custom WordPress plugin (functionality: logic, features)
-├── docs/     # Project documentation
-├── .gitignore
-└── README.md
-```
-
-### Separation of concerns
-
-- **`theme/`** — presentation only. Templates, styles, and markup.
-- **`plugin/`** — functionality only. Custom post types, shortcodes, business logic.
-- **`docs/`** — notes, decisions, and setup instructions for the project.
-
-Keeping functionality in the plugin (not the theme) means the site's features
-survive a theme change.
 
 ## Deployment
 
-The theme and plugin directories are designed to be deployed into a standard
-WordPress install:
-
-- `theme/` → `wp-content/themes/<theme-folder>/`
-- `plugin/` → `wp-content/plugins/<plugin-folder>/`
-
-The exact deployment method (manual upload, rsync, CI, etc.) is documented
-in `docs/` as the project evolves.
+- **Staging** (`https://staging.sithgym.com`): Deploys automatically on every push to `main`.
+- **Production** (`https://sithgym.com`): Trigger manually from **GitHub → Actions → Build and deploy Sith Gym → Run workflow → `production`**.

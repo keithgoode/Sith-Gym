@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "id": "friction-01",
+      "prompt": "START ANYWAY.",
+      "reflection": "The gap between who you are and who you intend to be is rarely a lack of knowledge. It is the five minutes of hesitation before the first rep, the first paragraph, or the first honest conversation.",
+      "action": "Identify the one task you have postponed twice this week. Commit ten uninterrupted minutes to it before checking a single feed.",
+      "principle": "friction"
+    },
+    {
+      "id": "friction-02",
+      "prompt": "CHOOSE FOCUS DESPITE THE NOISE.",
+      "reflection": "Attention is the raw currency of strength. Scatter it across twelve minor irritations and you finish the day exhausted with nothing built.",
+      "action": "Pick one non-negotiable priority for the next two hours. Put your phone in another room until it is finished.",
+      "principle": "focus"
+    },
+    {
+      "id": "friction-03",
+      "prompt": "THE WEIGHT DOES NOT CARE ABOUT YOUR MOOD.",
+      "reflection": "Iron is honest. It does not negotiate with excuses, fatigue, or how inspiring your morning felt. That honesty is a gift: it teaches you to act from standard rather than feeling.",
+      "action": "Complete your scheduled physical session today at the exact time you set — even if you scale the load, do not break the appointment.",
+      "principle": "strength"
+    },
+    {
+      "id": "friction-04",
+      "prompt": "PAUSE BEFORE YOU REACT.",
+      "reflection": "Anyone can look composed when nothing is pressing on them. Control is measured in the half-second between provocation and response.",
+      "action": "The next time frustration spikes today, take one full breath before speaking or typing. Let deliberation replace reflex.",
+      "principle": "control"
+    },
+    {
+      "id": "friction-05",
+      "prompt": "AUDIT ONE AUTOMATIC HABIT.",
+      "reflection": "Drift rarely announces itself. It settles in through small, unexamined routines repeated until they feel like personality.",
+      "action": "Catch one autopilot behavior tonight — late scrolling, mindless snacking, or skipping preparation — and replace it with a five-minute deliberate reset.",
+      "principle": "change"
+    },
+    {
+      "id": "friction-06",
+      "prompt": "TEST THE CEILING YOU ASSUMED WAS FIXED.",
+      "reflection": "Most limitations are old conclusions we stopped questioning. What felt impossible three years ago may simply be untested today.",
+      "action": "Add one controlled increment of difficulty today — one extra set with clean form, one harder conversation, or fifteen minutes earlier out of bed.",
+      "principle": "limitations"
+    },
+    {
+      "id": "friction-07",
+      "prompt": "KEEP ONE PRIVATE PROMISE.",
+      "reflection": "Freedom is built on self-trust, and self-trust is built in private. Every promise you keep when nobody is watching compounds into quiet authority.",
+      "action": "Set one clear, modest promise for today. Write it down, finish it before nightfall, and tell no one.",
+      "principle": "freedom"
+    }
+  ]
+}

@@ -44,3 +44,10 @@ index.php
 # ---------- Local WP dev tools ----------
 wp-cli.local.yml
 /.wp-cli/
+
+# ---------- Astro & TinaCMS ----------
+.astro/
+tina/__generated__/
+public/admin/
+public/.htaccess
+public/robots.txt

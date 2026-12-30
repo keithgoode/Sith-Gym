@@ -1,0 +1,130 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import { articleSchema, breadcrumbSchema, videoSchema } from '../../data/schema';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('apocryphon')).filter((e) => !e.data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const schemas: Record<string, unknown>[] = [
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'The Apocryphon', url: '/apocryphon/' },
+    { name: entry.data.title, url: `/apocryphon/${entry.id}/` },
+  ]),
+  articleSchema({
+    title: entry.data.title,
+    description: entry.data.summary,
+    url: `/apocryphon/${entry.id}/`,
+    publishedDate: entry.data.publishedDate,
+  }),
+];
+
+if (entry.data.video?.url) {
+  schemas.push(
+    videoSchema({
+      title: entry.data.video.title || entry.data.title,
+      description: entry.data.video.description || entry.data.summary,
+      url: entry.data.video.url,
+      uploadDate: entry.data.video.uploadDate || entry.data.publishedDate.toISOString(),
+      duration: entry.data.video.duration,
+    })
+  );
+}
+---
+
+<Base
+  title={`${entry.data.title} — The Apocryphon`}
+  description={entry.data.summary}
+  ogType="article"
+  jsonLd={schemas}
+>
+  <section class="sg-page-hero">
+    <div class="sg-container sg-container--narrow">
+      <p class="sg-eyebrow">
+        <a href="/apocryphon/">THE APOCRYPHON</a> &nbsp;/&nbsp; {entry.data.format.toUpperCase()}
+      </p>
+      <h1 class="sg-page-hero__title">{entry.data.title}</h1>
+      <p class="sg-lead">{entry.data.summary}</p>
+      <div class="sg-entry-meta">
+        <time datetime={entry.data.publishedDate.toISOString()}>
+          {formatDate(entry.data.publishedDate)}
+        </time>
+        {entry.data.readingTime && <span>&middot; {entry.data.readingTime}</span>}
+        {entry.data.principle && (
+          <span>
+            &middot; Principle:{' '}
+            <a href={`/code/${entry.data.principle}/`} class="sg-entry-meta__link">
+              {entry.data.principle}
+            </a>
+          </span>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-section sg-section--obsidian">
+    <div class="sg-container sg-container--narrow">
+      {entry.data.video && (
+        <YouTubeEmbed
+          url={entry.data.video.url}
+          title={entry.data.video.title || entry.data.title}
+          caption={entry.data.video.caption}
+          duration={entry.data.video.duration}
+        />
+      )}
+
+      <article class="sg-prose">
+        <Content />
+      </article>
+
+      <div class="sg-entry-footer">
+        <a href="/apocryphon/" class="sg-btn sg-btn--secondary">&larr; BACK TO THE APOCRYPHON</a>
+        {entry.data.principle && (
+          <a href={`/code/${entry.data.principle}/`} class="sg-btn sg-btn--primary">
+            STUDY LINKED PRINCIPLE &rarr;
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sg-entry-meta {
+    margin-top: var(--space-3);
+    font-size: 0.9rem;
+    color: var(--sg-muted-gray);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sg-entry-meta__link {
+    color: var(--sg-off-white);
+    text-transform: capitalize;
+    border-bottom: 1px solid var(--sg-deep-red);
+  }
+
+  .sg-entry-footer {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--sg-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+</style>

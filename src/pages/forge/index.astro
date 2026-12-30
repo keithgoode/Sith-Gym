@@ -1,0 +1,549 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArcanaCard from '../../components/ArcanaCard.astro';
+import { breadcrumbSchema } from '../../data/schema';
+
+const archetypes = await getCollection('archetypes');
+
+const archetypePayload = archetypes.map((a) => ({
+  id: a.id,
+  numeral: a.data.numeral,
+  name: a.data.name,
+  motto: a.data.motto,
+  jewelTone: a.data.jewelTone,
+  process: a.data.process,
+  strength: a.data.strength,
+  frictionPattern: a.data.frictionPattern,
+  dailyPraxis: a.data.dailyPraxis,
+  recommendedPrinciples: a.data.recommendedPrinciples,
+  recommendedTrial: a.data.recommendedTrial || 'zero-negotiation-7',
+}));
+
+const questions = [
+  {
+    id: 'q1',
+    prompt: 'When an unexpected setback wrecks your planned training week, what is your first instinct?',
+    options: [
+      { label: 'Step back and analyze the root cause before adjusting my plan.', weights: { 'the-philosopher': 3, 'the-alchemist': 1 } },
+      { label: 'Treat the disruption as raw material and redesign the protocol on the fly.', weights: { 'the-alchemist': 3, 'the-phoenix': 1 } },
+      { label: 'Use the frustration as fuel to burn down old habits and push harder.', weights: { 'the-phoenix': 3, 'the-sovereign': 1 } },
+      { label: 'Hold the core appointment anyway — scale the load if needed, never break the cadence.', weights: { 'the-sentinel': 3, 'the-sovereign': 2 } },
+    ],
+  },
+  {
+    id: 'q2',
+    prompt: 'Where does your discipline most often break down?',
+    options: [
+      { label: 'Over-researching the optimal system instead of starting the work.', weights: { 'the-philosopher': 3 } },
+      { label: 'Tweaking the routine too often before repetition has time to compound.', weights: { 'the-alchemist': 3 } },
+      { label: 'Coming out at 110% intensity and burning out by week three.', weights: { 'the-phoenix': 3 } },
+      { label: 'Settling into maintenance mode and avoiding the next uncomfortable ceiling.', weights: { 'the-sentinel': 3 } },
+      { label: 'Trying to control everything around me instead of letting go of noise.', weights: { 'the-sovereign': 3 } },
+    ],
+  },
+  {
+    id: 'q3',
+    prompt: 'What draws you most strongly to physical training?',
+    options: [
+      { label: 'The clarity it produces — heavy load silences mental noise and sharpens thought.', weights: { 'the-philosopher': 3, 'the-sovereign': 1 } },
+      { label: 'The experiment — testing variables and watching the body adapt over time.', weights: { 'the-alchemist': 3, 'the-sentinel': 1 } },
+      { label: 'Transformation — shedding an older, softer version of myself.', weights: { 'the-phoenix': 3 } },
+      { label: 'Command — proving to myself that I govern my impulses and schedule.', weights: { 'the-sovereign': 3, 'the-sentinel': 1 } },
+    ],
+  },
+  {
+    id: 'q4',
+    prompt: 'How do you handle a morning when fatigue is heavy and motivation is zero?',
+    options: [
+      { label: 'Remind myself why the standard exists, then execute the first small step.', weights: { 'the-philosopher': 2, 'the-sovereign': 2 } },
+      { label: 'Adjust the session intelligently so I still extract productive work.', weights: { 'the-alchemist': 3 } },
+      { label: 'Put my head down and run the routine on pure quiet repetition.', weights: { 'the-sentinel': 3 } },
+      { label: 'Refuse to negotiate — use the resistance to prove my past habits do not own me.', weights: { 'the-phoenix': 3, 'the-sovereign': 1 } },
+    ],
+  },
+  {
+    id: 'q5',
+    prompt: 'Which sentence lands with the most weight for you right now?',
+    options: [
+      { label: 'Wisdom must be lived, not merely understood.', weights: { 'the-philosopher': 3 } },
+      { label: 'Our circumstances are raw material.', weights: { 'the-alchemist': 3 } },
+      { label: 'Our past does not determine our future.', weights: { 'the-phoenix': 3 } },
+      { label: 'Self-mastery is choosing how you respond under pressure.', weights: { 'the-sovereign': 3 } },
+      { label: 'What you repeat in private defines what you become.', weights: { 'the-sentinel': 3 } },
+    ],
+  },
+  {
+    id: 'q6',
+    prompt: 'When you commit to a 14-day self-discipline trial, what keeps you locked in?',
+    options: [
+      { label: 'A clear philosophy behind every rule — I need to know the deeper why.', weights: { 'the-philosopher': 3 } },
+      { label: 'Tracking metrics and refining my execution day by day.', weights: { 'the-alchemist': 3 } },
+      { label: 'The feeling of breaking through a limitation I used to accept.', weights: { 'the-phoenix': 3 } },
+      { label: 'Protecting my word — once I commit, the standard is non-negotiable.', weights: { 'the-sovereign': 2, 'the-sentinel': 2 } },
+    ],
+  },
+];
+---
+
+<Base
+  title="The Forge — Archetype Assessment"
+  description="Discover how you confront resistance through the Arcana of Mastery. Take The Forge assessment to uncover your primary discipline archetype and daily praxis."
+  jsonLd={[
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'The Forge', url: '/forge/' },
+    ]),
+  ]}
+>
+  <section class="sg-page-hero">
+    <div class="sg-container">
+      <p class="sg-eyebrow sg-eyebrow--gold">THE FORGE / ARCANA OF MASTERY</p>
+      <h1 class="sg-page-hero__title">DISCOVER HOW YOU CONFRONT RESISTANCE.</h1>
+      <p class="sg-lead">
+        Every card reveals a process, not merely a personality. Answer six direct questions honestly to uncover your current discipline archetype, your primary friction pattern, and your next daily praxis.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Assessment -->
+  <section class="sg-section sg-section--iron">
+    <div class="sg-container sg-container--narrow">
+      <div
+        id="sg-forge-app"
+        class="sg-forge-app"
+        data-questions={JSON.stringify(questions)}
+        data-archetypes={JSON.stringify(archetypePayload)}
+      >
+        <div id="sg-forge-quiz">
+          <div class="sg-forge-progress">
+            <span id="sg-forge-step-label">QUESTION 01 OF 06</span>
+            <div class="sg-forge-progress__track">
+              <div id="sg-forge-progress-bar" class="sg-forge-progress__fill" style="width: 16.6%;"></div>
+            </div>
+          </div>
+
+          <h2 id="sg-forge-question" class="sg-forge-question">{questions[0].prompt}</h2>
+          <div id="sg-forge-options" class="sg-forge-options" role="radiogroup" aria-labelledby="sg-forge-question"></div>
+
+          <div class="sg-forge-nav">
+            <button type="button" id="sg-forge-prev" class="sg-btn sg-btn--secondary" disabled>
+              &larr; BACK
+            </button>
+            <span class="sg-forge-hint">Select the response that reflects your real behavior, not your ideal.</span>
+          </div>
+        </div>
+
+        <!-- Personalized Result View -->
+        <div id="sg-forge-result" class="sg-forge-result" hidden>
+          <p class="sg-eyebrow sg-eyebrow--gold">YOUR FORGE RESULT</p>
+          <div class="sg-forge-result__grid">
+            <div class="sg-forge-result__card-wrap">
+              <div id="sg-result-card" class="sg-result-arcana">
+                <span id="sg-result-numeral" class="sg-result-arcana__numeral"></span>
+                <div class="sg-result-arcana__sigil" aria-hidden="true">
+                  <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="80,14 140,80 80,146 20,80" stroke="#C4A46C" stroke-width="1.5" />
+                    <circle cx="80" cy="80" r="40" stroke="#C4A46C" stroke-width="1.5" />
+                    <circle cx="80" cy="80" r="22" stroke="#E5E5E5" stroke-width="1.2" />
+                    <circle cx="80" cy="80" r="8" fill="#7A0000" />
+                  </svg>
+                </div>
+                <h3 id="sg-result-name" class="sg-result-arcana__name"></h3>
+                <p id="sg-result-motto" class="sg-result-arcana__motto"></p>
+              </div>
+            </div>
+
+            <div class="sg-forge-result__details">
+              <h2 id="sg-result-heading" class="sg-heading-section"></h2>
+              <p id="sg-result-secondary" class="sg-result-secondary"></p>
+
+              <div class="sg-result-block">
+                <h3>Core Process</h3>
+                <p id="sg-result-process"></p>
+              </div>
+
+              <div class="sg-result-block">
+                <h3>Disciplined Strength</h3>
+                <p id="sg-result-strength"></p>
+              </div>
+
+              <div class="sg-result-block sg-result-block--crimson">
+                <h3>Friction Pattern to Watch</h3>
+                <p id="sg-result-friction"></p>
+              </div>
+
+              <div class="sg-result-block sg-result-block--gold">
+                <h3>Your Daily Praxis</h3>
+                <p id="sg-result-praxis"></p>
+              </div>
+
+              <div class="sg-result-links">
+                <a id="sg-result-trial" href="/trials/" class="sg-btn sg-btn--primary">
+                  BEGIN RECOMMENDED TRIAL
+                </a>
+                <button type="button" id="sg-forge-retake" class="sg-btn sg-btn--secondary">
+                  RETAKE ASSESSMENT
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browsable Arcana Gallery -->
+  <section id="archetypes" class="sg-section sg-section--obsidian">
+    <div class="sg-container">
+      <p class="sg-eyebrow sg-eyebrow--gold">ARCANA OF MASTERY</p>
+      <h2 class="sg-heading-section">THE ARCHETYPES OF THE DISCIPLINED SELF</h2>
+      <p class="sg-lead" style="margin-bottom: var(--space-6);">
+        Each archetype captures a distinct posture toward resistance, focus, and self-command. Study the cards below or take the assessment above to see which process leads your practice today.
+      </p>
+
+      <div class="sg-arcana-gallery">
+        {archetypes.map((arch) => (
+          <div id={arch.id} class="sg-arcana-entry">
+            <ArcanaCard
+              numeral={arch.data.numeral}
+              name={arch.data.name}
+              motto={arch.data.motto}
+              jewelTone={arch.data.jewelTone}
+            />
+            <div class="sg-arcana-entry__notes">
+              <p><strong>Process:</strong> {arch.data.process}</p>
+              <p><strong>Daily Praxis:</strong> {arch.data.dailyPraxis}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const app = document.getElementById('sg-forge-app');
+  if (app) {
+    const questions = JSON.parse(app.dataset.questions || '[]') as Array<{
+      id: string;
+      prompt: string;
+      options: Array<{ label: string; weights: Record<string, number> }>;
+    }>;
+    const archetypes = JSON.parse(app.dataset.archetypes || '[]') as Array<{
+      id: string;
+      numeral: string;
+      name: string;
+      motto: string;
+      jewelTone: string;
+      process: string;
+      strength: string;
+      frictionPattern: string;
+      dailyPraxis: string;
+      recommendedPrinciples: string[];
+      recommendedTrial: string;
+    }>;
+
+    let step = 0;
+    const answers: number[] = [];
+
+    const quizEl = document.getElementById('sg-forge-quiz')!;
+    const resultEl = document.getElementById('sg-forge-result')!;
+    const stepLabel = document.getElementById('sg-forge-step-label')!;
+    const progressBar = document.getElementById('sg-forge-progress-bar') as HTMLElement;
+    const questionEl = document.getElementById('sg-forge-question')!;
+    const optionsEl = document.getElementById('sg-forge-options')!;
+    const prevBtn = document.getElementById('sg-forge-prev') as HTMLButtonElement;
+    const retakeBtn = document.getElementById('sg-forge-retake') as HTMLButtonElement;
+
+    function renderQuestion() {
+      const q = questions[step];
+      stepLabel.textContent = `QUESTION 0${step + 1} OF 0${questions.length}`;
+      progressBar.style.width = `${((step + 1) / questions.length) * 100}%`;
+      questionEl.textContent = q.prompt;
+      prevBtn.disabled = step === 0;
+
+      optionsEl.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sg-forge-option' + (answers[step] === idx ? ' sg-forge-option--selected' : '');
+        btn.textContent = opt.label;
+        btn.addEventListener('click', () => {
+          answers[step] = idx;
+          if (step < questions.length - 1) {
+            step++;
+            renderQuestion();
+          } else {
+            showResult();
+          }
+        });
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function showResult() {
+      const scores: Record<string, number> = {};
+      archetypes.forEach((a) => (scores[a.id] = 0));
+
+      answers.forEach((optIdx, qIdx) => {
+        const opt = questions[qIdx]?.options[optIdx];
+        if (!opt) return;
+        for (const [archId, weight] of Object.entries(opt.weights)) {
+          scores[archId] = (scores[archId] || 0) + weight;
+        }
+      });
+
+      const ranked = [...archetypes].sort((a, b) => (scores[b.id] || 0) - (scores[a.id] || 0));
+      const primary = ranked[0];
+      const secondary = ranked[1];
+
+      (document.getElementById('sg-result-numeral')!).textContent = primary.numeral;
+      (document.getElementById('sg-result-name')!).textContent = primary.name;
+      (document.getElementById('sg-result-motto')!).textContent = primary.motto;
+      (document.getElementById('sg-result-heading')!).textContent = `${primary.numeral} / ${primary.name}`;
+      (document.getElementById('sg-result-secondary')!).textContent = secondary
+        ? `Secondary pull: ${secondary.numeral} / ${secondary.name}`
+        : '';
+      (document.getElementById('sg-result-process')!).textContent = primary.process;
+      (document.getElementById('sg-result-strength')!).textContent = primary.strength;
+      (document.getElementById('sg-result-friction')!).textContent = primary.frictionPattern;
+      (document.getElementById('sg-result-praxis')!).textContent = primary.dailyPraxis;
+      (document.getElementById('sg-result-trial') as HTMLAnchorElement).href = `/trials/#${primary.recommendedTrial}`;
+
+      try {
+        localStorage.setItem('sg_forge_archetype', primary.id);
+      } catch {}
+
+      quizEl.hidden = true;
+      resultEl.hidden = false;
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (step > 0) {
+        step--;
+        renderQuestion();
+      }
+    });
+
+    retakeBtn.addEventListener('click', () => {
+      step = 0;
+      answers.length = 0;
+      resultEl.hidden = true;
+      quizEl.hidden = false;
+      renderQuestion();
+    });
+
+    renderQuestion();
+  }
+</script>
+
+<style>
+  .sg-forge-app {
+    background-color: var(--sg-obsidian);
+    border: 1px solid var(--sg-border);
+    padding: clamp(1.75rem, 5vw, 3.5rem);
+  }
+
+  .sg-forge-progress {
+    margin-bottom: var(--space-4);
+  }
+
+  .sg-forge-progress span {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    color: var(--sg-aurum);
+    margin-bottom: 0.5rem;
+  }
+
+  .sg-forge-progress__track {
+    height: 3px;
+    background-color: var(--sg-border);
+    width: 100%;
+  }
+
+  .sg-forge-progress__fill {
+    height: 100%;
+    background-color: var(--sg-deep-red);
+    transition: width 0.25s ease;
+  }
+
+  .sg-forge-question {
+    font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+    line-height: 1.1;
+    margin-bottom: var(--space-4);
+  }
+
+  .sg-forge-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: var(--space-4);
+  }
+
+  :global(.sg-forge-option) {
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: var(--sg-off-white);
+    background-color: var(--sg-iron);
+    border: 1px solid var(--sg-border-strong);
+    border-left: 3px solid transparent;
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  :global(.sg-forge-option:hover),
+  :global(.sg-forge-option--selected) {
+    border-color: var(--sg-aurum);
+    border-left-color: var(--sg-deep-red);
+    background-color: var(--sg-iron-elevated);
+  }
+
+  .sg-forge-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--sg-border);
+  }
+
+  .sg-forge-hint {
+    font-size: 0.875rem;
+    color: var(--sg-muted-gray);
+  }
+
+  /* Result */
+  .sg-forge-result__grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .sg-result-arcana {
+    border: 1px solid var(--sg-aurum);
+    background-color: var(--sg-iron);
+    padding: var(--space-3);
+    text-align: center;
+  }
+
+  .sg-result-arcana__numeral {
+    display: block;
+    font-family: var(--font-arcana);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.2em;
+    color: var(--sg-aurum);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--sg-aurum-dim);
+  }
+
+  .sg-result-arcana__sigil {
+    padding: var(--space-3) var(--space-2);
+  }
+
+  .sg-result-arcana__name {
+    font-family: var(--font-arcana);
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: var(--sg-aurum);
+    margin: 0 0 0.5rem;
+  }
+
+  .sg-result-arcana__motto {
+    font-size: 0.875rem;
+    color: var(--sg-silver-dim);
+    margin: 0;
+  }
+
+  .sg-result-secondary {
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sg-aurum);
+    margin: 0 0 var(--space-3);
+  }
+
+  .sg-result-block {
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--sg-iron);
+    border: 1px solid var(--sg-border);
+    margin-bottom: var(--space-2);
+  }
+
+  .sg-result-block--crimson {
+    border-left: 3px solid var(--sg-deep-red);
+  }
+
+  .sg-result-block--gold {
+    border-left: 3px solid var(--sg-aurum);
+  }
+
+  .sg-result-block h3 {
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    color: var(--sg-silver-dim);
+    margin-bottom: 0.35rem;
+  }
+
+  .sg-result-block p {
+    margin: 0;
+    color: var(--sg-off-white);
+  }
+
+  .sg-result-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  /* Gallery */
+  .sg-arcana-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+
+  .sg-arcana-entry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .sg-arcana-entry__notes {
+    font-size: 0.92rem;
+    color: var(--sg-silver-dim);
+    line-height: 1.6;
+  }
+
+  .sg-arcana-entry__notes p {
+    margin: 0 0 0.5rem;
+  }
+
+  .sg-arcana-entry__notes strong {
+    color: var(--sg-off-white);
+  }
+
+  @media (max-width: 900px) {
+    .sg-arcana-gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .sg-forge-result__grid,
+    .sg-arcana-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

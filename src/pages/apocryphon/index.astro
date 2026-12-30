@@ -1,0 +1,305 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { breadcrumbSchema } from '../../data/schema';
+
+const entries = (await getCollection('apocryphon'))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<Base
+  title="The Apocryphon — Editorial & Video Library"
+  description="Searchable library of Sith Gym essays, short films, and reflections on physical discipline, focus, and self-mastery."
+  jsonLd={[
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'The Apocryphon', url: '/apocryphon/' },
+    ]),
+  ]}
+>
+  <section class="sg-page-hero">
+    <div class="sg-container">
+      <p class="sg-eyebrow">THE APOCRYPHON / EDITORIAL &amp; VIDEO LIBRARY</p>
+      <h1 class="sg-page-hero__title">FIELD NOTES FROM THE IRON AND THE PAGE.</h1>
+      <p class="sg-lead">
+        Search essays, videos, and reflections by keyword, format, or principle. Everything published in The Apocryphon is editable through TinaCMS.
+      </p>
+
+      <div class="sg-search-bar">
+        <label for="sg-apoc-search" class="sr-only">Search The Apocryphon</label>
+        <input
+          id="sg-apoc-search"
+          type="search"
+          placeholder="Search essays, videos, tags, or topics..."
+          autocomplete="off"
+        />
+        <div class="sg-format-filters" role="group" aria-label="Filter by format">
+          <button type="button" class="sg-filter-btn sg-filter-btn--active" data-format="All">All</button>
+          <button type="button" class="sg-filter-btn" data-format="Essay">Essays</button>
+          <button type="button" class="sg-filter-btn" data-format="Video">Videos</button>
+          <button type="button" class="sg-filter-btn" data-format="Reflection">Reflections</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-section sg-section--iron">
+    <div class="sg-container">
+      <p id="sg-apoc-count" class="sg-apoc-count">
+        Showing {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
+      </p>
+
+      <div id="sg-apoc-list" class="sg-apoc-library">
+        {entries.map((entry) => (
+          <article
+            class="sg-lib-card"
+            data-format={entry.data.format}
+            data-search={`${entry.data.title} ${entry.data.summary} ${entry.data.tags.join(' ')} ${entry.data.principle || ''}`.toLowerCase()}
+          >
+            <div class="sg-lib-card__meta">
+              <span class="sg-lib-badge">{entry.data.format}</span>
+              <time datetime={entry.data.publishedDate.toISOString()}>
+                {formatDate(entry.data.publishedDate)}
+              </time>
+            </div>
+
+            <h2 class="sg-lib-card__title">
+              <a href={`/apocryphon/${entry.id}/`}>{entry.data.title}</a>
+            </h2>
+
+            <p class="sg-lib-card__summary">{entry.data.summary}</p>
+
+            {entry.data.tags.length > 0 && (
+              <ul class="sg-lib-tags" aria-label="Tags">
+                {entry.data.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            )}
+
+            <div class="sg-lib-card__foot">
+              <span>{entry.data.readingTime || entry.data.format}</span>
+              <a href={`/apocryphon/${entry.id}/`} class="sg-lib-card__cta">
+                {entry.data.format === 'Video' ? 'Watch & Read →' : 'Read Entry →'}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p id="sg-apoc-empty" class="sg-apoc-empty" hidden>
+        No entries match your search. Clear the filter to view the full library.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const searchInput = document.getElementById('sg-apoc-search') as HTMLInputElement | null;
+  const formatBtns = document.querySelectorAll<HTMLButtonElement>('.sg-filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.sg-lib-card');
+  const countEl = document.getElementById('sg-apoc-count');
+  const emptyEl = document.getElementById('sg-apoc-empty');
+
+  let activeFormat = 'All';
+
+  function applyFilter() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const formatOk = activeFormat === 'All' || card.dataset.format === activeFormat;
+      const searchOk = !query || (card.dataset.search || '').includes(query);
+      const show = formatOk && searchOk;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (countEl) {
+      countEl.textContent = `Showing ${visible} ${visible === 1 ? 'entry' : 'entries'}`;
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible > 0;
+    }
+  }
+
+  searchInput?.addEventListener('input', applyFilter);
+  formatBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFormat = btn.dataset.format || 'All';
+      formatBtns.forEach((b) => b.classList.toggle('sg-filter-btn--active', b === btn));
+      applyFilter();
+    });
+  });
+</script>
+
+<style>
+  .sg-search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    margin-top: var(--space-4);
+  }
+
+  #sg-apoc-search {
+    flex: 1 1 280px;
+    background-color: var(--sg-iron);
+    border: 1px solid var(--sg-border-strong);
+    color: var(--sg-off-white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  #sg-apoc-search::placeholder {
+    color: var(--sg-muted-gray);
+  }
+
+  #sg-apoc-search:focus {
+    border-color: var(--sg-deep-red);
+    outline: none;
+  }
+
+  .sg-format-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sg-filter-btn {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.72rem 1.2rem;
+    background-color: var(--sg-iron);
+    color: var(--sg-silver-dim);
+    border: 1px solid var(--sg-border-strong);
+    cursor: pointer;
+  }
+
+  .sg-filter-btn--active,
+  .sg-filter-btn:hover {
+    background-color: var(--sg-deep-red);
+    border-color: var(--sg-deep-red);
+    color: var(--sg-pure-white);
+  }
+
+  .sg-apoc-count {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sg-muted-gray);
+    margin: 0 0 var(--space-3);
+  }
+
+  .sg-apoc-library {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .sg-lib-card {
+    background-color: var(--sg-obsidian);
+    border: 1px solid var(--sg-border);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    transition: border-color var(--duration-fast) ease;
+  }
+
+  .sg-lib-card:hover {
+    border-color: var(--sg-deep-red);
+  }
+
+  .sg-lib-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+    font-size: 0.82rem;
+    color: var(--sg-muted-gray);
+  }
+
+  .sg-lib-badge {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+    color: var(--sg-off-white);
+    border: 1px solid var(--sg-deep-red);
+    padding: 0.15rem 0.6rem;
+  }
+
+  .sg-lib-card__title {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .sg-lib-card__summary {
+    color: var(--sg-silver-dim);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin: 0 0 var(--space-3);
+    flex: 1;
+  }
+
+  .sg-lib-tags {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .sg-lib-tags li {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sg-muted-gray);
+    background-color: var(--sg-iron);
+    border: 1px solid var(--sg-border);
+    padding: 0.15rem 0.5rem;
+  }
+
+  .sg-lib-card__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--sg-border);
+    font-size: 0.85rem;
+    color: var(--sg-muted-gray);
+  }
+
+  .sg-lib-card__cta {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--sg-off-white);
+  }
+
+  .sg-apoc-empty {
+    text-align: center;
+    padding: var(--space-6);
+    border: 1px solid var(--sg-border);
+    color: var(--sg-silver-dim);
+  }
+
+  @media (max-width: 960px) {
+    .sg-apoc-library {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sg-apoc-library {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
