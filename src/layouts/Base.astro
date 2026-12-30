@@ -45,8 +45,10 @@ const graph = [organizationSchema(), websiteSchema(), ...jsonLd];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="google-site-verification" content="IGgmLhbuHcU969uFq0Vx982YzqwSRIpAu24biQadgWQ" />
     {isStaging && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
+    {!isStaging && <link rel="sitemap" href="/sitemap-index.xml" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0A0A0A" />
 
