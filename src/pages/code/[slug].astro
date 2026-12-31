@@ -23,6 +23,8 @@ const relatedTrials = (await getCollection('trials')).filter(
   (t) => t.data.principle === entry.id
 );
 
+const hasVideo = Boolean(entry.data.video?.url?.trim());
+
 const schemas: Record<string, unknown>[] = [
   breadcrumbSchema([
     { name: 'Home', url: '/' },
@@ -35,16 +37,18 @@ const schemas: Record<string, unknown>[] = [
     url: `/code/${entry.id}/`,
     section: 'The Code',
     keywords: ['Sith Gym', 'The Code', entry.data.title, 'Self-Mastery', 'Discipline'],
+    hasVideo,
   }),
 ];
 
-if (entry.data.video?.url) {
+if (hasVideo && entry.data.video?.url) {
   schemas.push(
     videoSchema({
       title: entry.data.video.title || entry.data.codeLine,
       description: entry.data.video.description || entry.data.summary,
       url: entry.data.video.url,
-      uploadDate: entry.data.video.uploadDate || new Date().toISOString(),
+      pageUrl: `/code/${entry.id}/`,
+      uploadDate: entry.data.video.uploadDate || '2026-12-30T00:00:00Z',
       duration: entry.data.video.duration,
     })
   );

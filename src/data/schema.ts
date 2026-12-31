@@ -9,7 +9,8 @@ export function personSchema() {
     '@type': 'Person',
     '@id': `${SITE_URL}/#founder`,
     name: FOUNDER_NAME,
-    url: 'https://keithgoode.com',
+    url: `${SITE_URL}/about/`,
+    sameAs: ['https://keithgoode.com'],
     image: DEFAULT_IMAGE,
     jobTitle: 'Founder',
     worksFor: { '@id': `${SITE_URL}/#organization` },
@@ -116,13 +117,16 @@ export function articleSchema(opts: {
   section?: string;
   keywords?: string[];
   image?: string;
+  hasVideo?: boolean;
 }) {
   const fullUrl = opts.url.startsWith('http') ? opts.url : `${SITE_URL}${opts.url}`;
   return {
     '@type': 'Article',
+    '@id': `${fullUrl}#article`,
     headline: opts.title,
     description: opts.description,
     url: fullUrl,
+    isPartOf: { '@id': `${fullUrl}#webpage` },
     mainEntityOfPage: { '@id': `${fullUrl}#webpage` },
     image: opts.image || DEFAULT_IMAGE,
     inLanguage: 'en-US',
@@ -132,7 +136,26 @@ export function articleSchema(opts: {
     ...(opts.updatedDate ? { dateModified: opts.updatedDate.toISOString() } : {}),
     author: { '@id': `${SITE_URL}/#founder` },
     publisher: { '@id': `${SITE_URL}/#organization` },
+    ...(opts.hasVideo ? { video: { '@id': `${fullUrl}#video` } } : {}),
   };
+}
+
+function toIsoDuration(input?: string): string | undefined {
+  if (!input) return undefined;
+  const trimmed = input.trim();
+  if (!trimmed) return undefined;
+  if (/^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/i.test(trimmed)) return trimmed.toUpperCase();
+  const parts = trimmed.split(':').map((n) => parseInt(n, 10));
+  if (parts.some((n) => Number.isNaN(n))) return undefined;
+  if (parts.length === 2) {
+    const [m, s] = parts;
+    return `PT${m}M${s}S`;
+  }
+  if (parts.length === 3) {
+    const [h, m, s] = parts;
+    return `PT${h}H${m}M${s}S`;
+  }
+  return undefined;
 }
 
 function extractYouTubeId(input: string): string | null {
@@ -157,18 +180,31 @@ export function videoSchema(opts: {
   title: string;
   description: string;
   url: string;
+  pageUrl?: string;
   uploadDate: string;
   duration?: string;
 }) {
   const ytId = extractYouTubeId(opts.url);
+  const fullPageUrl = opts.pageUrl
+    ? opts.pageUrl.startsWith('http')
+      ? opts.pageUrl
+      : `${SITE_URL}${opts.pageUrl}`
+    : undefined;
+  const isoDuration = toIsoDuration(opts.duration);
   return {
     '@type': 'VideoObject',
+    ...(fullPageUrl ? { '@id': `${fullPageUrl}#video` } : {}),
     name: opts.title,
     description: opts.description,
     embedUrl: ytId ? `https://www.youtube-nocookie.com/embed/${ytId}` : opts.url,
-    ...(ytId ? { thumbnailUrl: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` } : {}),
+    ...(ytId ? { contentUrl: `https://www.youtube.com/watch?v=${ytId}` } : {}),
+    thumbnailUrl: ytId
+      ? [`https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`]
+      : [DEFAULT_IMAGE],
     uploadDate: opts.uploadDate,
-    ...(opts.duration ? { duration: opts.duration } : {}),
+    ...(isoDuration ? { duration: isoDuration } : {}),
+    ...(fullPageUrl ? { isPartOf: { '@id': `${fullPageUrl}#webpage` } } : {}),
+    author: { '@id': `${SITE_URL}/#founder` },
     publisher: { '@id': `${SITE_URL}/#organization` },
   };
 }
