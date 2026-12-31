@@ -30,6 +30,11 @@ export function organizationSchema() {
     description:
       'Physical discipline and self-mastery philosophy founded by Keith Goode. Strength is built through focus, repetition, and resistance.',
     founder: { '@id': `${SITE_URL}/#founder` },
+    sameAs: [
+      'https://www.youtube.com/@SithGym',
+      'https://www.tiktok.com/@sith.gym',
+      'https://www.instagram.com/sithgym/',
+    ],
   };
 }
 
