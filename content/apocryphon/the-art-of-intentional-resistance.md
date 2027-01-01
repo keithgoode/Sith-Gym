@@ -53,40 +53,6 @@ After his final set, the young man touched the side of his shoulder and said, "I
 
 I said, "I hope you're not a side-sleeper. It's gonna be an uncomfortable night."
 
-## How Do I Know If My Weight Training Form Is Correct?
-
-Good weight training form is not necessarily the same for every person or exercise. It is movement that serves your intended training objective, is fully under your control through a comfortable range of motion, and can be repeated without unintended compensation or a sharp pain.
-
-Before increasing the weight, ask yourself whether the last repetition resembles the first. Are you maintaining a consistent position? Are you controlling the eccentric, or simply allowing gravity to do the work? Are you introducing momentum merely to get through the repetition?
-
-Recording a set from an appropriate angle or asking a knowledgeable trainer to observe your technique can reveal compensations you may not recognize while performing the exercise.
-
-The objective is not to make every muscle outside the target muscle completely inactive. That's neither realistic nor necessary. It is to distinguish the movement you intended to perform from the movement your body improvised to get the weight from point A to point B.
-
-## Is Lifting Heavy Necessary for Muscle Growth?
-
-No. Muscle hypertrophy can occur across a range of resistance loads when the training provides sufficient challenge. Heavier loads are particularly useful for developing strength, but they are not a prerequisite for building muscle.
-
-A [2021 systematic review and network meta-analysis of resistance training loads](https://pubmed.ncbi.nlm.nih.gov/33433148/) found no significant differences in hypertrophy among low-, moderate-, and high-load training in the studies examined, which involved sets taken to voluntary failure. Heavier loads produced greater improvements in strength. That does not mean every set needs to be taken to failure, nor does it mean your choice of weight is irrelevant.
-
-There are perfectly legitimate reasons to train for maximal strength, just as there are reasons to train for muscular development, endurance, or athletic performance.
-
-The point is that your methodology should reflect your intended outcome.
-
-If your objective is to develop a particular muscle but your primary measure of success is how much weight you can move, you may have inadvertently substituted one objective for another.
-
-## How Can I Make Lateral Raises More Effective for Shoulder Growth?
-
-If your goal is to develop your lateral deltoids, choose resistance you can control, maintain a tight core, and perform the movement through a comfortable range without swinging or twisting to complete the repetition. Lower the weight deliberately rather than letting it fall.
-
-If you predominantly feel lateral raises in your upper traps, examine whether you're shrugging excessively, using momentum, or lifting more weight than you can control in the intended movement. Some involvement of the trapezius and natural movement of the shoulder blades is entirely normal. A sensation in the traps alone doesn't establish that a repetition is wrong.
-
-Try reducing the resistance and keeping your execution consistent. Observe how that changes the exercise before deciding whether to increase the load again.
-
-My five-second eccentric was a deliberate choice for that particular set. It wasn't a universal prescription for hypertrophy, and the burn that young man experienced wasn't proof of future muscle growth. It was immediate feedback that a change in his execution had changed the experience of the exercise.
-
-Over time, progression, consistent technique, adequate recovery, and sufficient training stimulus matter far more than chasing a particular sensation.
-
 ## Resistance Without Intention
 
 This is hardly a phenomenon confined to the gym.
@@ -138,3 +104,43 @@ The weight on the machine is an instrument. So are your time, your attention, yo
 That responsibility belongs to you.
 
 Before you accuse your body of failing you, consider whether it has simply been obeying the wrong command.
+
+---
+
+## For the Record...
+
+For the record, here are some pointers to help with your own weight training efforts.
+
+### How Do I Know If My Weight Training Form Is Correct?
+
+Good weight training form is not necessarily the same for every person or exercise. It is movement that serves your intended training objective, is fully under your control through a comfortable range of motion, and can be repeated without unintended compensation or a sharp pain.
+
+Before increasing the weight, ask yourself whether the last repetition resembles the first. Are you maintaining a consistent position? Are you controlling the eccentric, or simply allowing gravity to do the work? Are you introducing momentum merely to get through the repetition?
+
+Recording a set from an appropriate angle or asking a knowledgeable trainer to observe your technique can reveal compensations you may not recognize while performing the exercise.
+
+The objective is not to make every muscle outside the target muscle completely inactive. That's neither realistic nor necessary. It is to distinguish the movement you intended to perform from the movement your body improvised to get the weight from point A to point B.
+
+### Is Lifting Heavy Necessary for Muscle Growth?
+
+No. Muscle hypertrophy can occur across a range of resistance loads when the training provides sufficient challenge. Heavier loads are particularly useful for developing strength, but they are not a prerequisite for building muscle.
+
+A [2021 systematic review and network meta-analysis of resistance training loads](https://pubmed.ncbi.nlm.nih.gov/33433148/) found no significant differences in hypertrophy among low-, moderate-, and high-load training in the studies examined, which involved sets taken to voluntary failure. Heavier loads produced greater improvements in strength. That does not mean every set needs to be taken to failure, nor does it mean your choice of weight is irrelevant.
+
+There are perfectly legitimate reasons to train for maximal strength, just as there are reasons to train for muscular development, endurance, or athletic performance.
+
+The point is that your methodology should reflect your intended outcome.
+
+If your objective is to develop a particular muscle but your primary measure of success is how much weight you can move, you may have inadvertently substituted one objective for another.
+
+### How Can I Make Lateral Raises More Effective for Shoulder Growth?
+
+If your goal is to develop your lateral deltoids, choose resistance you can control, maintain a tight core, and perform the movement through a comfortable range without swinging or twisting to complete the repetition. Lower the weight deliberately rather than letting it fall.
+
+If you predominantly feel lateral raises in your upper traps, examine whether you're shrugging excessively, using momentum, or lifting more weight than you can control in the intended movement. Some involvement of the trapezius and natural movement of the shoulder blades is entirely normal. A sensation in the traps alone doesn't establish that a repetition is wrong.
+
+Try reducing the resistance and keeping your execution consistent. Observe how that changes the exercise before deciding whether to increase the load again.
+
+My five-second eccentric was a deliberate choice for that particular set. It wasn't a universal prescription for hypertrophy, and the burn that young man experienced wasn't proof of future muscle growth. It was immediate feedback that a change in his execution had changed the experience of the exercise.
+
+Over time, progression, consistent technique, adequate recovery, and sufficient training stimulus matter far more than chasing a particular sensation.

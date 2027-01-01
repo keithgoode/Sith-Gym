@@ -69,6 +69,8 @@ Several figures in the [Arcana of Mastery](/forge/#archetypes) can help us think
 
 And then there's **the Sovereign**. If we aspire to be the authority in our own lives, what good is that authority if we can't trust the commands we issue to ourselves?
 
+![The Sovereign (IV), an Arcana of Mastery card depicting self-command, balance, and quiet authority.](/images/the-sovereign.jpg)
+
 ## From Resolution to Command
 
 In [*The Art of Intentional Resistance*](/apocryphon/the-art-of-intentional-resistance/), I discussed the importance of being precise about the commands we give our bodies. Telling yourself to move a weight is not the same thing as telling yourself how to move it and which muscles you intend to train.
@@ -103,8 +105,6 @@ Make that last question a recurring Weekly Crucible. If your goal is to develop 
 But this exercise doesn't have to be about the gym. Perhaps you need to nurture a relationship, make time for a creative pursuit, schedule a medical checkup you've been putting off, or get some much-needed rest.
 
 ## Become Someone You Can Believe In
-
-![The Sovereign (IV), an Arcana of Mastery card depicting self-command, balance, and quiet authority.](/images/the-sovereign.jpg)
 
 Self-mastery is as much about nurturing yourself as it is about challenging yourself. Both your body and your mind deserve your care. Sometimes discipline means pushing yourself a little further. Sometimes it means recognizing when you've pushed far enough.
 
