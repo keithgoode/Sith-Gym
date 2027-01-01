@@ -82,10 +82,23 @@ const year = new Date().getFullYear();
 
     <div class="sg-footer__bottom">
       <p>&copy; {year} Sith Gym. Founded by Keith Goode.</p>
+      <div class="sg-footer__legal">
+        <a href="/privacy/">Privacy &amp; Cookies</a>
+        <span aria-hidden="true">&middot;</span>
+        <button type="button" class="sg-footer__prefs-btn" data-open-consent>
+          Cookie Preferences
+        </button>
+      </div>
       <p class="sg-footer__motto">DIRECT. PHILOSOPHICAL. HUMAN.</p>
     </div>
   </div>
 </footer>
+
+<script>
+  document.querySelector('[data-open-consent]')?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('sg:open-consent'));
+  });
+</script>
 
 <style>
   .sg-footer {
@@ -202,6 +215,28 @@ const year = new Date().getFullYear();
 
   .sg-footer__bottom p {
     margin: 0;
+  }
+
+  .sg-footer__legal {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .sg-footer__legal a,
+  .sg-footer__prefs-btn {
+    color: var(--sg-muted-gray);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .sg-footer__legal a:hover,
+  .sg-footer__prefs-btn:hover {
+    color: var(--sg-off-white);
   }
 
   .sg-footer__motto {

@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbSchema } from '../data/schema';
+---
+
+<Base
+  title="Privacy & Cookies"
+  description="How Sith Gym handles analytics, cookies, and privacy rights for visitors in California (CCPA/CPRA), Europe (GDPR), and everywhere else."
+  jsonLd={[
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Privacy & Cookies', url: '/privacy/' },
+    ]),
+  ]}
+>
+  <section class="sg-page-hero">
+    <div class="sg-container sg-container--narrow">
+      <p class="sg-eyebrow">LEGAL / TRANSPARENCY</p>
+      <h1 class="sg-page-hero__title">PRIVACY &amp; COOKIES</h1>
+      <p class="sg-lead">
+        Direct, plain-language accounting of what Sith Gym measures, when cookies are set, and how you control your preferences.
+      </p>
+    </div>
+  </section>
+
+  <section class="sg-section sg-section--obsidian">
+    <div class="sg-container sg-container--narrow">
+      <div class="sg-prose">
+        <h2>Analytics &amp; Opt-In Consent</h2>
+        <p>
+          Sith Gym uses <strong>Google Analytics (via Google Tag Manager)</strong> and <strong>Microsoft Clarity</strong> solely to understand which principles, essays, and tools readers find useful. We do <strong>not</strong> run advertising networks, sell personal data, or share visitor profiles with third-party ad brokers.
+        </p>
+        <p>
+          Analytics scripts and cookies are <strong>disabled by default</strong> and only load if you explicitly click <strong>Accept Analytics</strong> in the cookie banner.
+        </p>
+
+        <h2>Search Engine Diagnostics</h2>
+        <p>
+          This site is verified with <strong>Google Search Console</strong> and <strong>Bing Webmaster Tools</strong> to monitor search indexing and crawl health. Those verification signals do not place tracking cookies on visitors' browsers.
+        </p>
+
+        <h2>Local Browser Storage</h2>
+        <p>
+          Two site features store lightweight preferences directly in your browser's <code>localStorage</code> and never transmit that data to a server:
+        </p>
+        <ul>
+          <li><strong>Cookie consent choice</strong> (<code>sg-consent-v1</code>) — remembers whether you accepted or declined analytics.</li>
+          <li><strong>The Forge &amp; The Trials</strong> (<code>sg_forge_archetype</code>, <code>sg_active_trials_v1</code>) — optionally remembers your Forge result and active Trial commitments on your device.</li>
+        </ul>
+
+        <h2>California (CCPA / CPRA) &amp; Europe (GDPR / ePrivacy)</h2>
+        <p>
+          Whether you visit from California, the European Economic Area, the United Kingdom, or anywhere else:
+        </p>
+        <ul>
+          <li><strong>Opt-in before tracking:</strong> No analytics scripts load until you choose to opt in.</li>
+          <li><strong>Global Privacy Control (GPC):</strong> If your browser sends a Global Privacy Control signal, Sith Gym automatically respects it and declines analytics without prompting you.</li>
+          <li><strong>Withdraw consent anytime:</strong> Clicking the button below reopens the banner; selecting <strong>Decline</strong> clears analytics cookies (<code>_ga</code>, <code>_gid</code>, <code>_clck</code>, <code>_clsk</code>) and stops further collection.</li>
+        </ul>
+      </div>
+
+      <div class="sg-privacy-action">
+        <button type="button" id="sg-open-prefs" class="sg-btn sg-btn--primary">
+          UPDATE COOKIE PREFERENCES
+        </button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.getElementById('sg-open-prefs')?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('sg:open-consent'));
+  });
+</script>
+
+<style>
+  .sg-privacy-action {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--sg-border);
+  }
+</style>

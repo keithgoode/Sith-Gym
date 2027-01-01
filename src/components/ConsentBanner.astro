@@ -1,0 +1,257 @@
+---
+interface Props {
+  gtmId: string;
+  clarityId: string;
+  enableTracking: boolean;
+}
+
+const { gtmId, clarityId, enableTracking } = Astro.props;
+---
+
+<aside
+  class="sg-consent"
+  data-sg-consent
+  role="region"
+  aria-label="Cookie preferences"
+  hidden
+>
+  <div class="sg-container sg-consent__inner">
+    <p class="sg-consent__copy">
+      Sith Gym uses Google Analytics (via Tag Manager) and Microsoft Clarity only if you opt in, to understand which principles and essays serve readers best. No advertising cookies are used.{' '}
+      <a href="/privacy/">Privacy &amp; Cookies</a>.
+    </p>
+    <div class="sg-consent__actions">
+      <button type="button" class="sg-btn sg-btn--primary sg-consent__btn" data-sg-accept>
+        ACCEPT ANALYTICS
+      </button>
+      <button type="button" class="sg-btn sg-btn--secondary sg-consent__btn" data-sg-decline>
+        DECLINE
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script is:inline define:vars={{ gtmId, clarityId, enableTracking }}>
+  (function () {
+    var KEY = 'sg-consent-v1';
+    var banner = document.querySelector('[data-sg-consent]');
+    var acceptBtn = document.querySelector('[data-sg-accept]');
+    var declineBtn = document.querySelector('[data-sg-decline]');
+    var trackersInjected = false;
+    var deferScheduled = false;
+
+    function injectTrackers() {
+      if (!enableTracking || trackersInjected) return;
+      trackersInjected = true;
+
+      // 1. Google Tag Manager (GTM-MQM82WGL) + Consent Mode v2
+      if (gtmId) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = window.gtag || gtag;
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'granted',
+        });
+        gtag('js', new Date());
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+
+        var gtmScript = document.createElement('script');
+        gtmScript.async = true;
+        gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+        document.head.appendChild(gtmScript);
+      }
+
+      // 2. Microsoft Clarity (with Bing Webmaster Tools ref=bwt)
+      if (clarityId) {
+        (function (c, l, a, r, i, t, y) {
+          c[a] =
+            c[a] ||
+            function () {
+              (c[a].q = c[a].q || []).push(arguments);
+            };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = 'https://www.clarity.ms/tag/' + i + '?ref=bwt';
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarityId);
+        try {
+          window.clarity('consent', true);
+        } catch (e) {}
+      }
+    }
+
+    // Defer GTM & Clarity until idle or first user interaction so LCP/TBT remain unaffected
+    function scheduleTrackers() {
+      if (!enableTracking || trackersInjected || deferScheduled) return;
+      deferScheduled = true;
+
+      var events = ['pointerdown', 'keydown', 'scroll'];
+      function trigger() {
+        events.forEach(function (ev) {
+          window.removeEventListener(ev, trigger);
+        });
+        injectTrackers();
+      }
+      events.forEach(function (ev) {
+        window.addEventListener(ev, trigger, { once: true, passive: true });
+      });
+
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(trigger, { timeout: 2500 });
+      } else {
+        window.setTimeout(trigger, 2000);
+      }
+    }
+
+    function clearAnalyticsCookies() {
+      if (typeof window.gtag === 'function') {
+        try {
+          window.gtag('consent', 'update', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+          });
+        } catch (e) {}
+      }
+      if (typeof window.clarity === 'function') {
+        try {
+          window.clarity('consent', false);
+        } catch (e) {}
+      }
+      var host = location.hostname;
+      var parts = host.split('.');
+      var domains = [host];
+      if (parts.length >= 2) domains.push('.' + parts.slice(-2).join('.'));
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (
+          name === '_ga' ||
+          name.indexOf('_ga_') === 0 ||
+          name === '_gid' ||
+          name === '_gat' ||
+          name === '_clck' ||
+          name === '_clsk'
+        ) {
+          document.cookie = name + '=; Max-Age=0; path=/';
+          domains.forEach(function (d) {
+            document.cookie = name + '=; Max-Age=0; path=/; domain=' + d;
+          });
+        }
+      });
+    }
+
+    function getStored() {
+      try {
+        return localStorage.getItem(KEY);
+      } catch (e) {
+        return null;
+      }
+    }
+    function setStored(val) {
+      try {
+        localStorage.setItem(KEY, val);
+      } catch (e) {}
+    }
+
+    function showBanner() {
+      if (banner) banner.hidden = false;
+    }
+    function hideBanner() {
+      if (banner) banner.hidden = true;
+    }
+
+    var saved = getStored();
+    if (saved === 'granted') {
+      scheduleTrackers();
+    } else if (saved === 'denied') {
+      // Respect stored decline silently
+    } else if (navigator.globalPrivacyControl === true) {
+      // Honor California CPRA / browser Global Privacy Control signal automatically
+      setStored('denied');
+    } else {
+      showBanner();
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener('click', function () {
+        setStored('granted');
+        hideBanner();
+        injectTrackers();
+      });
+    }
+    if (declineBtn) {
+      declineBtn.addEventListener('click', function () {
+        setStored('denied');
+        clearAnalyticsCookies();
+        hideBanner();
+      });
+    }
+
+    window.addEventListener('sg:open-consent', function () {
+      showBanner();
+      if (acceptBtn) acceptBtn.focus();
+    });
+  })();
+</script>
+
+<style>
+  .sg-consent {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 200;
+    background-color: var(--sg-obsidian);
+    border-top: 2px solid var(--sg-deep-red);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  .sg-consent[hidden] {
+    display: none;
+  }
+
+  .sg-consent__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.15rem;
+  }
+
+  .sg-consent__copy {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--sg-silver-dim);
+    max-width: 66ch;
+  }
+
+  .sg-consent__copy a {
+    color: var(--sg-off-white);
+    text-decoration: underline;
+    text-decoration-color: var(--sg-deep-red);
+    text-underline-offset: 3px;
+  }
+
+  .sg-consent__copy a:hover {
+    text-decoration-color: var(--sg-off-white);
+  }
+
+  .sg-consent__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .sg-consent__btn {
+    padding: 0.65rem 1.35rem;
+    font-size: 0.95rem;
+  }
+</style>
