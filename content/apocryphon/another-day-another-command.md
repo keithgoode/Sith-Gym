@@ -1,18 +1,17 @@
 ---
-title: "Another Day, Another Command: Beyond New Year's Resolutions"
-format: "Essay"
-principle: "change"
+title: 'Another Day, Another Command: Beyond New Year''s Resolutions'
+format: Essay
+principle: change
 tags:
-  - "Self-Honesty"
-  - "Discipline"
-  - "Change"
-  - "Arcana"
-  - "Praxis"
-summary: "Move beyond New Year's resolutions with self-honesty, meaningful commitments, and a practical approach to building discipline and self-belief."
-publishedDate: 2027-01-01
-readingTime: "6 min read"
-ogImage: "/images/og-another-day-another-command.jpg"
-ogImageAlt: "Another Day, Another Command: Beyond New Year's Resolutions — Sith Gym Art Deco card featuring a faceted kettlebell, golden scales, and hourglass"
+  - Self-Honesty
+  - Discipline
+  - Change
+  - Arcana
+  - Praxis
+summary: 'Move beyond New Year''s resolutions with self-honesty, meaningful commitments, and a practical approach to building discipline and self-belief.'
+publishedDate: 2027-01-01T00:00:00.000Z
+readingTime: 6 min read
+ogImageAlt: 'Another Day, Another Command: Beyond New Year''s Resolutions — Sith Gym Art Deco card featuring a faceted kettlebell, golden scales, and hourglass'
 featured: true
 draft: false
 ---
@@ -75,7 +74,7 @@ And then there's **the Sovereign**. If we aspire to be the authority in our own 
 
 ## From Resolution to Command
 
-In [*The Art of Intentional Resistance*](/apocryphon/the-art-of-intentional-resistance/), I discussed the importance of being precise about the commands we give our bodies. Telling yourself to move a weight is not the same thing as telling yourself how to move it and which muscles you intend to train.
+In *[The Art of Intentional Resistance](/apocryphon/the-art-of-intentional-resistance/)*, I discussed the importance of being precise about the commands we give our bodies. Telling yourself to move a weight is not the same thing as telling yourself how to move it and which muscles you intend to train.
 
 The same principle applies here. Once you've identified something you genuinely want, give some thought to how you're going to achieve it.
 
@@ -85,9 +84,9 @@ With each success, you're also giving yourself another reason to believe that yo
 
 This is reflected in the [Sith Gym Code](/code/):
 
-*Through friction, I find focus.*  
-*Through focus, I build strength.*  
-*Through strength, I gain control.*  
+*Through friction, I find focus.*\
+*Through focus, I build strength.*\
+*Through strength, I gain control.*\
 *Through control, I create change.*
 
 The gap between where you are and where you want to be is a source of friction. Understanding that gap helps you focus your efforts. Each small success builds your capacity to act, and discipline helps you continue when the excitement of a new goal has worn off.
