@@ -4,6 +4,13 @@ export const FOUNDER_NAME = 'Keith Goode';
 export const DEFAULT_IMAGE = `${SITE_URL}/images/keith-hero-portrait.jpg`;
 export const DEFAULT_IMAGE_ALT = 'Keith Goode seated in a dark training room — Sith Gym: Discipline Is Freedom';
 
+export const SECTION_OG = {
+  apocryphon: {
+    image: '/images/og-apocryphon.jpg',
+    alt: 'Sith Gym: The Apocryphon — Field Notes from the Iron and the Page',
+  },
+} as const;
+
 export function personSchema() {
   return {
     '@type': 'Person',
