@@ -11,6 +11,8 @@ tags:
 summary: "Move beyond New Year's resolutions with self-honesty, meaningful commitments, and a practical approach to building discipline and self-belief."
 publishedDate: 2027-01-01
 readingTime: "6 min read"
+ogImage: "/images/og-another-day-another-command.jpg"
+ogImageAlt: "Another Day, Another Command: Beyond New Year's Resolutions — Sith Gym Art Deco card featuring a faceted kettlebell, golden scales, and hourglass"
 featured: true
 draft: false
 ---

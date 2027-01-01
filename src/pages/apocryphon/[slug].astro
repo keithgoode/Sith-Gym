@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
-import { articleSchema, breadcrumbSchema, videoSchema } from '../../data/schema';
+import { SITE_URL, articleSchema, breadcrumbSchema, videoSchema } from '../../data/schema';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('apocryphon')).filter((e) => !e.data.draft);
@@ -19,6 +19,11 @@ const formatDate = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
 const hasVideo = Boolean(entry.data.video?.url?.trim());
+const entryImageUrl = entry.data.ogImage
+  ? entry.data.ogImage.startsWith('http')
+    ? entry.data.ogImage
+    : new URL(entry.data.ogImage, SITE_URL).toString()
+  : undefined;
 
 const schemas: Record<string, unknown>[] = [
   breadcrumbSchema([
@@ -33,6 +38,7 @@ const schemas: Record<string, unknown>[] = [
     publishedDate: entry.data.publishedDate,
     section: entry.data.format,
     keywords: entry.data.tags,
+    image: entryImageUrl,
     hasVideo,
   }),
 ];
@@ -55,6 +61,8 @@ if (hasVideo && entry.data.video?.url) {
   title={`${entry.data.title} — The Apocryphon`}
   description={entry.data.summary}
   ogType="article"
+  ogImage={entry.data.ogImage}
+  ogImageAlt={entry.data.ogImageAlt}
   publishedTime={entry.data.publishedDate}
   jsonLd={schemas}
 >

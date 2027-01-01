@@ -218,6 +218,8 @@ export default defineConfig({
           { type: 'string', name: 'summary', label: 'Summary', required: true, ui: { component: 'textarea' } },
           { type: 'datetime', name: 'publishedDate', label: 'Published Date', required: true },
           { type: 'string', name: 'readingTime', label: 'Reading / Watch Time (e.g. 5 min read)' },
+          { type: 'image', name: 'ogImage', label: 'Social Share / OG Image (optional)' },
+          { type: 'string', name: 'ogImageAlt', label: 'Social Share / OG Image Alt Text (optional)' },
           videoField,
           { type: 'boolean', name: 'featured', label: 'Feature on Home Page' },
           { type: 'boolean', name: 'draft', label: 'Draft' },

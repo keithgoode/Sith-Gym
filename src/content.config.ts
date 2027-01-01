@@ -66,6 +66,8 @@ const apocryphon = defineCollection({
     summary: z.string(),
     publishedDate: z.coerce.date(),
     readingTime: z.string().optional(),
+    ogImage: z.string().optional(),
+    ogImageAlt: z.string().optional(),
     video: videoSchema,
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
